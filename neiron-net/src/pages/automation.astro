@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+---
+
+<Layout title="Автоматизация — Нейрон" noindex>
+  <Header />
+
+  <div id="flow-loading" class="min-h-screen flex items-center justify-center pt-16">
+    <div class="text-center">
+      <div class="w-10 h-10 border-4 border-brand-200 border-t-brand-500 rounded-full animate-spin mx-auto"></div>
+      <p class="mt-4 text-slate-400 text-sm">Загрузка конструктора...</p>
+    </div>
+  </div>
+
+  <div id="flow-noauth" class="hidden min-h-screen flex items-center justify-center pt-16">
+    <div class="text-center">
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Войдите в аккаунт</h2>
+      <p class="text-slate-500 mb-6">Для доступа к конструктору автоматизаций необходимо авторизоваться</p>
+      <a href="/" class="inline-flex items-center px-6 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold">На главную</a>
+    </div>
+  </div>
+
+  <div id="flow-app" class="hidden" style="position:fixed;top:64px;left:0;right:0;bottom:0;display:flex;">
+    <!-- Activepieces iframe -->
+    <div id="flow-builder" style="flex:1;position:relative;">
+      <iframe id="flow-iframe" style="width:100%;height:100%;border:none;" src="about:blank"></iframe>
+    </div>
+
+    <!-- Chat sidebar -->
+    <div id="flow-chat" style="width:360px;border-left:1px solid #e2e8f0;display:flex;flex-direction:column;background:white;">
+      <div style="padding:12px 16px;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:18px;">🧠</span>
+          <span style="font-weight:600;font-size:14px;color:#0f172a;">AI-помощник</span>
+        </div>
+        <button id="toggle-chat" style="padding:4px 8px;border-radius:6px;border:1px solid #e2e8f0;background:white;font-size:11px;color:#64748b;cursor:pointer;">Свернуть</button>
+      </div>
+      <div id="chat-messages" style="flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;">
+        <div style="background:#f0f9ff;border-radius:12px;padding:12px;font-size:13px;color:#0369a1;line-height:1.5;">
+          Привет! Я помогу вам настроить автоматизацию. Спрашивайте:
+          <ul style="margin-top:8px;padding-left:16px;">
+            <li>«Как подключить Google Sheets?»</li>
+            <li>«Создай workflow для обработки заявок»</li>
+            <li>«Что делает этот блок?»</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding:12px;border-top:1px solid #e2e8f0;">
+        <div style="display:flex;gap:8px;">
+          <input id="chat-input" type="text" placeholder="Спросите AI-помощника..." style="flex:1;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;outline:none;" autocomplete="off">
+          <button id="chat-send" style="padding:8px 14px;border-radius:8px;background:linear-gradient(135deg,#0EA5E9,#14B8A6);color:white;border:none;font-size:13px;font-weight:600;cursor:pointer;">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (async function() {
+      // Check auth
+      try {
+        var session = await fetch('/api/auth/get-session', { credentials: 'include' });
+        if (!session.ok || !(await session.json())) {
+          document.getElementById('flow-loading').classList.add('hidden');
+          document.getElementById('flow-noauth').classList.remove('hidden');
+          return;
+        }
+      } catch(e) {
+        document.getElementById('flow-loading').classList.add('hidden');
+        document.getElementById('flow-noauth').classList.remove('hidden');
+        return;
+      }
+
+      // Get Activepieces token
+      try {
+        var authResp = await fetch('/api/flow-auth', { credentials: 'include' });
+        if (!authResp.ok) throw new Error('Auth failed');
+        var authData = await authResp.json();
+
+        // Load Activepieces with token
+        document.getElementById('flow-loading').classList.add('hidden');
+        document.getElementById('flow-app').classList.remove('hidden');
+        document.getElementById('flow-app').style.display = 'flex';
+
+        var iframe = document.getElementById('flow-iframe');
+        iframe.src = '/flow/?token=' + encodeURIComponent(authData.token);
+      } catch(e) {
+        document.getElementById('flow-loading').innerHTML = '<div class="text-center"><p class="text-red-500">Не удалось загрузить конструктор</p><p class="text-sm text-slate-400 mt-2">' + e.message + '</p></div>';
+      }
+
+      // Chat functionality
+      var chatMessages = document.getElementById('chat-messages');
+      var chatInput = document.getElementById('chat-input');
+      var chatSend = document.getElementById('chat-send');
+      var toggleChat = document.getElementById('toggle-chat');
+      var flowChat = document.getElementById('flow-chat');
+
+      function addMessage(text, isUser) {
+        var msg = document.createElement('div');
+        msg.style.cssText = isUser
+          ? 'background:#0EA5E9;color:white;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;align-self:flex-end;max-width:85%;'
+          : 'background:#f1f5f9;color:#1e293b;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;max-width:85%;';
+        msg.textContent = text;
+        chatMessages.appendChild(msg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      async function sendChat() {
+        var text = chatInput.value.trim();
+        if (!text) return;
+        chatInput.value = '';
+        addMessage(text, true);
+        addMessage('⏳ Думаю...', false);
+
+        try {
+          var resp = await fetch('/api/gateway/status', { credentials: 'include' });
+          var data = await resp.json();
+          if (!data.gateway) {
+            chatMessages.lastChild.textContent = '❌ Сначала создайте шлюз в Личном кабинете';
+            return;
+          }
+
+          // Send to neiron backend via WebSocket API
+          var apiResp = await fetch('https://api.neiron.net/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + (document.querySelector('meta[name="api-key"]')?.content || ''),
+            },
+            body: JSON.stringify({
+              model: 'claude-haiku-4-5',
+              messages: [
+                { role: 'system', content: 'Ты — AI-помощник платформы Нейрон. Помогаешь пользователю настраивать автоматизации workflow. Отвечай кратко на русском.' },
+                { role: 'user', content: text },
+              ],
+            }),
+          });
+
+          if (apiResp.ok) {
+            var aiData = await apiResp.json();
+            chatMessages.lastChild.textContent = aiData.choices?.[0]?.message?.content || 'Нет ответа';
+          } else {
+            chatMessages.lastChild.textContent = 'Напишите в чат панели управления для помощи с автоматизациями.';
+          }
+        } catch(e) {
+          chatMessages.lastChild.textContent = 'Для помощи используйте чат в панели управления (Шлюз → Открыть панель → Чат).';
+        }
+      }
+
+      chatSend.addEventListener('click', sendChat);
+      chatInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') sendChat(); });
+
+      // Toggle chat sidebar
+      var chatVisible = true;
+      toggleChat.addEventListener('click', function() {
+        chatVisible = !chatVisible;
+        flowChat.style.display = chatVisible ? 'flex' : 'none';
+        toggleChat.textContent = chatVisible ? 'Свернуть' : 'Развернуть';
+      });
+    })();
+  </script>
+</Layout>

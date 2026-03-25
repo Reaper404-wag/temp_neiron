@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Решение проблем" section="troubleshooting">
+
+  <h1>Решение проблем</h1>
+  <h2>Панель не подключается</h2>
+  <p><strong>Симптом:</strong> «disconnected (1006)»</p>
+  <p><strong>Решение:</strong> Проверьте что WebSocket URL начинается с <code>wss://api.neiron.net/gw/</code>. Если стоит <code>wss://neiron.net/panel</code> — замените.</p>
+
+  <h2>Бот не отвечает в Telegram</h2>
+  <p><strong>Симптом:</strong> «pairing required»</p>
+  <p><strong>Решение:</strong> Подождите 1 минуту — pairing одобряется автоматически. Если не помогло — перезапустите шлюз.</p>
+
+  <h2>Модель возвращает ошибку 500</h2>
+  <p><strong>Решение:</strong> Смените модель на Claude Haiku в Агенты → Overview → Выбор модели. Sonnet/Opus могут быть недоступны с OAuth-токеном.</p>
+
+  <h2>Email не приходит</h2>
+  <p><strong>Решение:</strong> Проверьте папку «Спам». Нажмите «Отправить повторно». Если не помогло — обратитесь в поддержку.</p>
+
+</DocsLayout>

@@ -1,0 +1,21 @@
+---
+const logos = [
+  'Сбербанк', 'Яндекс', 'Тинькофф', 'VK', 'Ozon', 'Wildberries',
+  'МТС', 'Ростелеком', 'Лукойл', 'Газпром', 'Магнит', 'X5 Group'
+];
+---
+
+<section class="py-12 bg-brand-50/50 border-y border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p class="text-center text-sm font-medium text-slate-400 mb-8">Нам доверяют 500+ компаний</p>
+    <div class="relative overflow-hidden">
+      <div class="flex animate-marquee gap-12 items-center">
+        {[...logos, ...logos].map(name => (
+          <div class="flex-shrink-0 px-6 py-3 rounded-lg bg-white/60 border border-slate-100">
+            <span class="text-sm font-semibold text-slate-300 whitespace-nowrap">{name}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

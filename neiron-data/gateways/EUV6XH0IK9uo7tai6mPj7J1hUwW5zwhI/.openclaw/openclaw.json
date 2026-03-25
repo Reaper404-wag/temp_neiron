@@ -1,0 +1,36 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "bind": "lan",
+    "trustedProxies": [
+      "172.16.0.0/12",
+      "10.0.0.0/8",
+      "192.168.0.0/16",
+      "127.0.0.1"
+    ],
+    "auth": {
+      "mode": "token",
+      "token": "e0564506d53179386d169abf75400ca91d5d9fbc1cf11de5b1c74a609d0b0bd4"
+    },
+    "controlUi": {
+      "enabled": true,
+      "allowInsecureAuth": true,
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789",
+        "https://app.neiron.net",
+        "https://neiron.net",
+        "http://10.20.10.38:4322",
+        "http://10.20.10.38:4321"
+      ]
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  }
+}

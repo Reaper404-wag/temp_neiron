@@ -1,0 +1,24 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="AI-модели" section="models">
+
+  <h1>AI-модели</h1>
+  <h2>Доступные модели</h2>
+  <table>
+    <tr><th>Модель</th><th>Провайдер</th><th>Тариф</th></tr>
+    <tr><td>Claude Haiku 4.5</td><td>Anthropic</td><td>Все тарифы</td></tr>
+    <tr><td>Claude Sonnet 4.6</td><td>Anthropic</td><td>Все тарифы*</td></tr>
+    <tr><td>Claude Opus 4.6</td><td>Anthropic</td><td>Все тарифы*</td></tr>
+    <tr><td>Mistral Small 22B</td><td>Ollama (локальная)</td><td>Все тарифы</td></tr>
+    <tr><td>DeepSeek R1 14B</td><td>Ollama (локальная)</td><td>Все тарифы</td></tr>
+    <tr><td>Gemma2 27B</td><td>Ollama (локальная)</td><td>Все тарифы</td></tr>
+  </table>
+  <p><small>* Sonnet/Opus доступны при использовании обычного API-ключа Anthropic. С OAuth-токеном работает только Haiku.</small></p>
+  <h2>Смена модели</h2>
+  <p>Панель → Агенты → Overview → Выбор модели.</p>
+  <h2>Fallback</h2>
+  <p>Если основная модель недоступна — автоматически переключается на следующую из списка fallback.</p>
+
+</DocsLayout>

@@ -1,0 +1,23 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Конфигурация" section="config">
+
+  <h1>Конфигурация</h1>
+  <p>Настройки шлюза хранятся в <code>openclaw.json</code>. Редактировать можно через панель → Конфигурация.</p>
+  <h2>Режимы редактирования</h2>
+  <ul>
+    <li><strong>Форма</strong> — визуальный редактор с полями</li>
+    <li><strong>Raw</strong> — редактирование JSON напрямую</li>
+  </ul>
+  <h2>Основные разделы</h2>
+  <table>
+    <tr><th>Раздел</th><th>Описание</th></tr>
+    <tr><td>gateway</td><td>Порт, привязка, аутентификация</td></tr>
+    <tr><td>agents</td><td>Модели, fallback, память</td></tr>
+    <tr><td>channels</td><td>Telegram, WhatsApp и другие</td></tr>
+    <tr><td>commands</td><td>Slash-команды и настройки</td></tr>
+  </table>
+
+</DocsLayout>

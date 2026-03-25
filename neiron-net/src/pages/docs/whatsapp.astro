@@ -1,0 +1,15 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="WhatsApp" section="whatsapp">
+
+  <h1>WhatsApp</h1>
+  <p>Подключение WhatsApp через сканирование QR-кода.</p>
+  <div class="callout callout-warn">В текущей версии подключение WhatsApp требует доступа к серверу. Обратитесь к администратору.</div>
+  <h2>Как подключить</h2>
+  <p>Администратор выполняет на сервере:</p>
+  <pre><code>openclaw channels login --channel whatsapp</code></pre>
+  <p>После этого на экране появится QR-код — отсканируйте его через WhatsApp → Связанные устройства.</p>
+
+</DocsLayout>

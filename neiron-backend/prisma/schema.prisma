@@ -1,0 +1,238 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id
+  name          String
+  email         String         @unique
+  emailVerified Boolean        @default(false) @map("email_verified")
+  image         String?
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  role          String?        @default("user")
+  banned        Boolean?       @default(false)
+  ban_reason    String?
+  ban_expires   DateTime?
+  accounts      accounts[]
+  apiKeys       apikey[]
+  sessions      sessions[]
+  subscription  Subscription?
+  usageLogs     UsageLog[]
+  user_gateways user_gateways?
+  providers     UserProvider[]
+  user_storage  user_storage[]
+
+  @@map("users")
+}
+
+model apikey {
+  id                  String    @id
+  config_id           String?   @default("default")
+  name                String?
+  start               String?
+  prefix              String?
+  key                 String
+  referenceId         String    @map("user_id")
+  refillInterval      Int?      @map("refill_interval")
+  refillAmount        Int?      @map("refill_amount")
+  lastRefillAt        DateTime? @map("last_refill_at")
+  enabled             Boolean   @default(true)
+  rateLimitEnabled    Boolean?  @default(true) @map("rate_limit_enabled")
+  rateLimitTimeWindow Int?      @map("rate_limit_time_window")
+  rateLimitMax        Int?      @map("rate_limit_max")
+  requestCount        Int       @default(0) @map("request_count")
+  remaining           Int?
+  lastRequest         DateTime? @map("last_request")
+  metadata            String?
+  createdAt           DateTime  @default(now()) @map("created_at")
+  updatedAt           DateTime  @updatedAt @map("updated_at")
+  expiresAt           DateTime? @map("expires_at")
+  permissions         String?
+  user                User      @relation(fields: [referenceId], references: [id], onDelete: Cascade)
+
+  @@map("api_keys")
+}
+
+model Subscription {
+  id                 String     @id @default(uuid())
+  userId             String     @unique @map("user_id")
+  planId             String     @default("standard") @map("plan_id")
+  status             String     @default("trial")
+  payment_method_id  String?
+  trialEndsAt        DateTime?  @map("trial_ends_at")
+  currentPeriodStart DateTime?  @map("current_period_start")
+  currentPeriodEnd   DateTime?  @map("current_period_end")
+  cancelled_at       DateTime?
+  createdAt          DateTime   @default(now()) @map("created_at")
+  updatedAt          DateTime   @updatedAt @map("updated_at")
+  payments           payments[]
+  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("subscriptions")
+}
+
+model UserProvider {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  provider      String
+  encrypted_key String?
+  baseUrl       String?  @map("base_url")
+  enabled       Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@map("user_providers")
+}
+
+model UsageLog {
+  id               String   @id @default(cuid())
+  userId           String   @map("user_id")
+  apiKeyId         String   @map("api_key_id")
+  model            String
+  provider         String
+  promptTokens     Int      @default(0) @map("prompt_tokens")
+  completionTokens Int      @default(0) @map("completion_tokens")
+  totalTokens      Int      @default(0) @map("total_tokens")
+  durationMs       Int      @default(0) @map("duration_ms")
+  createdAt        DateTime @default(now()) @map("created_at")
+  costUsd          Float?   @map("cost_usd")
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([apiKeyId, createdAt])
+  @@map("usage_logs")
+}
+
+model Chat {
+  id        String        @id @default(cuid())
+  userId    String        @map("user_id")
+  title     String        @default("Новый чат")
+  model     String        @default("claude-sonnet-4-6")
+  createdAt DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime      @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+  messages  ChatMessage[]
+
+  @@index([userId, updatedAt], map: "idx_chats_user_updated")
+  @@map("chats")
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  chatId    String   @map("chat_id")
+  role      String
+  content   String
+  model     String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  chat      Chat     @relation(fields: [chatId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([chatId, createdAt], map: "idx_chat_messages_chat_created")
+  @@map("chat_messages")
+}
+
+model accounts {
+  id                       String    @id
+  user_id                  String
+  account_id               String
+  provider_id              String
+  access_token             String?
+  refresh_token            String?
+  access_token_expires_at  DateTime?
+  refresh_token_expires_at DateTime?
+  scope                    String?
+  id_token                 String?
+  password                 String?
+  created_at               DateTime  @default(now())
+  updated_at               DateTime
+  users                    User      @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model gateway_events {
+  id         String   @id @db.VarChar
+  user_id    String   @db.VarChar
+  gateway_id String   @db.VarChar
+  event      String   @db.VarChar
+  details    Json?
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([gateway_id, created_at], map: "idx_gateway_events_gw")
+  @@index([user_id, created_at], map: "idx_gateway_events_user")
+}
+
+model payments {
+  id                 String       @id
+  subscription_id    String
+  yokassa_payment_id String       @unique
+  amount             Float
+  currency           String       @default("RUB")
+  status             String
+  created_at         DateTime     @default(now())
+  subscriptions      Subscription @relation(fields: [subscription_id], references: [id])
+}
+
+model sessions {
+  id              String   @id
+  user_id         String
+  token           String   @unique
+  expires_at      DateTime
+  ip_address      String?
+  user_agent      String?
+  created_at      DateTime @default(now())
+  updated_at      DateTime
+  impersonated_by String?
+  users           User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model user_gateways {
+  id                String    @id @db.VarChar
+  user_id           String    @unique @db.VarChar
+  container_id      String?   @db.VarChar
+  container_name    String    @db.VarChar
+  port_slot         Int       @unique
+  gateway_port      Int
+  bridge_port       Int
+  gateway_token     String    @db.VarChar
+  status            String    @default("stopped") @db.VarChar
+  auto_restart      Boolean   @default(true)
+  last_health_check DateTime? @db.Timestamptz(6)
+  last_activity     DateTime? @db.Timestamptz(6)
+  created_at        DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at        DateTime  @default(now()) @db.Timestamptz(6)
+  users             User      @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([status], map: "idx_user_gateways_status")
+}
+
+model user_storage {
+  id            String    @id @db.VarChar
+  user_id       String    @db.VarChar
+  provider      String    @db.VarChar
+  access_token  String
+  refresh_token String
+  expires_at    DateTime? @db.Timestamptz(6)
+  root_folder   String?   @db.VarChar
+  sync_enabled  Boolean   @default(true)
+  last_sync     DateTime? @db.Timestamptz(6)
+  created_at    DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at    DateTime  @default(now()) @db.Timestamptz(6)
+  users         User      @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([user_id, provider])
+}
+
+model verifications {
+  id         String   @id
+  identifier String
+  value      String
+  expires_at DateTime
+  created_at DateTime @default(now())
+  updated_at DateTime
+}

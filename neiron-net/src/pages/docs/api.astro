@@ -1,0 +1,24 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="REST API" section="api">
+
+  <h1>REST API</h1>
+  <h2>Базовый URL</h2>
+  <pre><code>https://api.neiron.net/v1/</code></pre>
+  <h2>Аутентификация</h2>
+  <pre><code>Authorization: Bearer neiron_ваш_api_ключ</code></pre>
+  <p>API-ключ создаётся в <a href="/dashboard">Личном кабинете</a> → API-ключи.</p>
+  <h2>WebSocket</h2>
+  <pre><code>wss://api.neiron.net/v1/gateway</code></pre>
+  <p>Для чата в реальном времени. Подключение с API-ключом.</p>
+  <h2>Эндпоинты</h2>
+  <table>
+    <tr><th>Метод</th><th>Путь</th><th>Описание</th></tr>
+    <tr><td>GET</td><td>/v1/health</td><td>Статус сервера</td></tr>
+    <tr><td>GET</td><td>/v1/models</td><td>Список моделей</td></tr>
+    <tr><td>POST</td><td>/v1/chat/completions</td><td>Отправка сообщения</td></tr>
+  </table>
+
+</DocsLayout>

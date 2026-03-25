@@ -1,0 +1,14 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "bind": "lan",
+    "auth": {
+      "mode": "token",
+      "token": "7975aa075cc14d814f910486a556bf18e3b4a76744f57b357dd426ba91b9af14"
+    },
+    "controlUi": {
+      "enabled": true
+    }
+  }
+}

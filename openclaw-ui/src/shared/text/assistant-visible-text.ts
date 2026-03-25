@@ -1,0 +1,1 @@
+export function stripAssistantInternalScaffolding(text: string): string { return {} as any; }

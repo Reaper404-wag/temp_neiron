@@ -1,0 +1,21 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Вебхуки" section="webhooks">
+
+  <h1>Вебхуки</h1>
+  <p>Настройка исходящих вебхуков для интеграций с внешними сервисами.</p>
+  <h2>Использование</h2>
+  <p>Вебхуки можно настроить в заданиях (Cron) — при выполнении задания результат отправляется на указанный URL.</p>
+  <h2>Формат</h2>
+  <pre><code>POST https://your-service.com/webhook
+Content-Type: application/json
+
+&#123;
+  "job": "Morning brief",
+  "summary": "Результат выполнения задания...",
+  "timestamp": "2026-03-17T10:00:00Z"
+&#125;</code></pre>
+
+</DocsLayout>

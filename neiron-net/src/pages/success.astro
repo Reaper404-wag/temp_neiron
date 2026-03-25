@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout title="Подписка активна — Нейрон" noindex>
+  <Header />
+  <main class="pt-24 pb-20">
+    <div class="max-w-lg mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="w-20 h-20 rounded-full bg-accent-100 flex items-center justify-center mx-auto mb-6">
+        <svg class="w-10 h-10 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+        </svg>
+      </div>
+      <h1 class="text-3xl font-bold text-slate-900 mb-4">Подписка активна!</h1>
+      <p class="text-lg text-slate-500 mb-2">Ваш пробный период начался.</p>
+      <p class="text-sm text-slate-400 mb-8">7 дней бесплатного доступа ко всем возможностям Нейрон. Если вам не подойдёт — просто отмените подписку.</p>
+      <div class="space-y-3">
+        <a href="/dashboard" class="block w-full px-8 py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold shadow-lg hover:from-brand-600 hover:to-accent-600 transition-all duration-200">
+          Перейти в личный кабинет
+        </a>
+        <a href="/" class="block w-full px-8 py-3.5 rounded-xl border-2 border-slate-200 text-slate-600 font-semibold hover:border-brand-300 transition-all duration-200">
+          На главную
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Layout>

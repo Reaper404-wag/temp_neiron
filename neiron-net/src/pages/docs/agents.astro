@@ -1,0 +1,28 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Агенты" section="agents">
+
+  <h1>Агенты</h1>
+  <p>Агент — это AI-ассистент с собственной памятью, настройками и специализацией.</p>
+  <h2>Агент по умолчанию (main)</h2>
+  <p>Каждый шлюз создаётся с агентом <code>main</code>. Он обрабатывает все сообщения по умолчанию.</p>
+  <h2>Настройка агента</h2>
+  <p>В панели → Агенты → выберите агента:</p>
+  <ul>
+    <li><strong>Модель</strong> — выберите AI-модель</li>
+    <li><strong>Файлы</strong> — редактируйте SOUL.md (характер), IDENTITY.md (имя)</li>
+    <li><strong>Инструменты</strong> — включите/отключите доступные инструменты</li>
+    <li><strong>Навыки</strong> — управляйте навыками агента</li>
+  </ul>
+  <h2>Файлы агента</h2>
+  <table>
+    <tr><th>Файл</th><th>Описание</th></tr>
+    <tr><td><code>SOUL.md</code></td><td>Характер, стиль, правила поведения</td></tr>
+    <tr><td><code>IDENTITY.md</code></td><td>Имя, эмодзи, аватар</td></tr>
+    <tr><td><code>USER.md</code></td><td>Информация о пользователе</td></tr>
+    <tr><td><code>AGENTS.md</code></td><td>Инструкции для запуска сессии</td></tr>
+  </table>
+
+</DocsLayout>

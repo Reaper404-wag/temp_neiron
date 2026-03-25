@@ -1,0 +1,19 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Лимиты и квоты" section="limits">
+
+  <h1>Лимиты и квоты</h1>
+  <table>
+    <tr><th>Параметр</th><th>Стандарт</th><th>Бизнес</th></tr>
+    <tr><td>API запросов в минуту</td><td>100</td><td>1 000</td></tr>
+    <tr><td>API запросов в день</td><td>1 000</td><td>50 000</td></tr>
+    <tr><td>API-ключей</td><td>5</td><td>20</td></tr>
+    <tr><td>Размер сообщения</td><td>32 000 токенов</td><td>32 000 токенов</td></tr>
+    <tr><td>Контекстное окно</td><td>200 000 токенов</td><td>200 000 токенов</td></tr>
+    <tr><td>Хранилище</td><td>Без ограничений</td><td>Без ограничений</td></tr>
+  </table>
+  <p>Квоты пополняются автоматически каждые 24 часа.</p>
+
+</DocsLayout>

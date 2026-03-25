@@ -1,0 +1,71 @@
+{
+  "1a2916e783adf404240b0ae3ba033492462145205f8fe94d40d2eba7230403e1": {
+    "deviceId": "1a2916e783adf404240b0ae3ba033492462145205f8fe94d40d2eba7230403e1",
+    "publicKey": "7vVG29Qqmp34np9q0L_BbC9asr2zSWLZy55jpAvwrHA",
+    "platform": "MacIntel",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773866290215,
+    "clientMode": "webchat",
+    "remoteIp": "217.216.106.7",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "wu-HflAVm1nwr1wCtkRi0u42WByLcjcOV6o168nN5oY",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773992733873
+      }
+    }
+  },
+  "95024928ed10a947cd25bd84972156fc79bf8f71957fc330485566a8ce04e54f": {
+    "deviceId": "95024928ed10a947cd25bd84972156fc79bf8f71957fc330485566a8ce04e54f",
+    "publicKey": "i9MlONXj93MZ3UgLEbUH3fVxyIgkfo6OY-C1HvykCbA",
+    "platform": "linux",
+    "clientId": "gateway-client",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.read"
+    ],
+    "pairedAt": 1773996407657,
+    "clientMode": "backend",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "apLj-CcPVNkj9UUgX0CUYRsqE5ELEmBWa3GMsZtqNpo",
+        "role": "operator",
+        "scopes": [
+          "operator.admin"
+        ],
+        "createdAtMs": 1773998184661
+      }
+    }
+  },
+  "3450c80f09d1a8d0ca236fd61492e7ccf62924ab14e85504b3ad4c91a3c985c2": {
+    "deviceId": "3450c80f09d1a8d0ca236fd61492e7ccf62924ab14e85504b3ad4c91a3c985c2",
+    "publicKey": "v2ubHv_XLDCVz4sGM8M38V8zDRrApbSqzjuDC3NQtAQ",
+    "platform": "iPhone",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1774019447076
+  }
+}

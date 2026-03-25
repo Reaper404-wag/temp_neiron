@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "f8b2d536-cbed-46d3-9198-71866d055f33",
+      "agentId": "main",
+      "name": "Новости",
+      "description": "Подготовка новостей в канал",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773993732425,
+      "updatedAtMs": 1773993896171,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 86400000,
+        "anchorMs": 1773993732425
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Проведи анализ новостей на тему исползования агентов в бизнесе и подготовь пост для тг со сслыками. пиши языком бизнесменов"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1774080132425,
+        "lastRunAtMs": 1773993773458,
+        "lastRunStatus": "error",
+        "lastStatus": "error",
+        "lastDurationMs": 122713,
+        "lastError": "Delivering to Telegram requires target <chatId>",
+        "lastDeliveryStatus": "unknown",
+        "consecutiveErrors": 1
+      }
+    }
+  ]
+}

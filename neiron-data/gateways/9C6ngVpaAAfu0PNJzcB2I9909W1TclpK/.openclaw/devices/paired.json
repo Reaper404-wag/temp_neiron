@@ -1,0 +1,139 @@
+{
+  "1bdf608d6cfae3adb855f30d14de73605c52f3bb356a8960dc526ccc3e5e5d46": {
+    "deviceId": "1bdf608d6cfae3adb855f30d14de73605c52f3bb356a8960dc526ccc3e5e5d46",
+    "publicKey": "ZUNlJ63EQ-v3yB_8Di8BlthC_fe5vMM6sMhbDQ3biEU",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773597300000
+  },
+  "95358ca9f7fd72d36c81038d40d2e1b859d486190e09a12a514cd21fa961d065": {
+    "deviceId": "95358ca9f7fd72d36c81038d40d2e1b859d486190e09a12a514cd21fa961d065",
+    "publicKey": "fuYt7temsOJTt_3skA4IKXjHRR8cZTz-23tGQ3lqBG4",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773597300000,
+    "clientMode": "webchat",
+    "remoteIp": "144.31.66.140",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "mZUmPyvq7Y26_3GipSlFzQfg_M4o7sBtIx-qRNHdQsQ",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773600010898
+      }
+    }
+  },
+  "0319f5b33f6e663fbbff819d159ad1d96446d8e5d5e81eb4338f91135ff7a101": {
+    "deviceId": "0319f5b33f6e663fbbff819d159ad1d96446d8e5d5e81eb4338f91135ff7a101",
+    "publicKey": "WG9shWljK3Kx4PEuVuqo--6fWrLlzyUSgHrS2r28oDM",
+    "platform": "linux",
+    "clientId": "cli",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.read",
+      "operator.write",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773599900000,
+    "clientMode": "cli",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "k_yiyxBsKEi4fJRLZqlHRElt1z9ct4G9g6rizZBXd5Y",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing",
+          "operator.read",
+          "operator.write"
+        ],
+        "createdAtMs": 1773600034461
+      }
+    }
+  },
+  "0833b6e92021a8e5854feabc264ca298e096b4a25b8a431518a0d252be7b0ba4": {
+    "deviceId": "0833b6e92021a8e5854feabc264ca298e096b4a25b8a431518a0d252be7b0ba4",
+    "publicKey": "NH_AZoOgBAaJqPTQT0W-ma2usXJjkebfVNgU8d9zreI",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773601842609,
+    "clientMode": "webchat",
+    "remoteIp": "144.31.66.140",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "3ojCFVlLcJmoFLUpSRiH9mbawkcBrbVb8el5ThLNTps",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773602158306,
+        "lastUsedAtMs": 1773616674404
+      }
+    }
+  },
+  "ef0675b89887566d7e5b49aeedddae7abf631496ac4e76ee58a96453d007c3d6": {
+    "deviceId": "ef0675b89887566d7e5b49aeedddae7abf631496ac4e76ee58a96453d007c3d6",
+    "publicKey": "3gKpEIDTc24xUdX5Ydaa0ElT-GQZGnlzfAbS4cfM1NA",
+    "platform": "Win32",
+    "clientId": "openclaw-control-ui",
+    "role": "operator",
+    "scopes": [
+      "operator.admin",
+      "operator.approvals",
+      "operator.pairing"
+    ],
+    "pairedAt": 1773860341336,
+    "clientMode": "webchat",
+    "remoteIp": "144.31.66.140",
+    "roles": [
+      "operator"
+    ],
+    "tokens": {
+      "operator": {
+        "token": "QyHR6r9BM9cExm6idoIbn8sFJayE4l-yrPtN66au0ds",
+        "role": "operator",
+        "scopes": [
+          "operator.admin",
+          "operator.approvals",
+          "operator.pairing"
+        ],
+        "createdAtMs": 1773860350711
+      }
+    }
+  }
+}

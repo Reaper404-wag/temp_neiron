@@ -1,0 +1,79 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neiron
+      POSTGRES_PASSWORD: neiron_secret
+      POSTGRES_DB: neiron
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neiron -d neiron"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4321:4321"
+    environment:
+      DATABASE_URL: postgresql://neiron:neiron_secret@db:5432/neiron
+      YOKASSA_SHOP_ID: ${YOKASSA_SHOP_ID}
+      YOKASSA_SECRET_KEY: ${YOKASSA_SECRET_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:4321}
+      HOST: 0.0.0.0
+      PORT: 4321
+
+  # Neiron Backend — AI gateway (WebSocket + REST)
+  neiron-backend:
+    build:
+      context: ../neiron-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3100:3100"
+    environment:
+      DATABASE_URL: postgresql://neiron:neiron_secret@db:5432/neiron
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OLLAMA_BASE_URL: http://ollama:11434
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://neiron.net,https://app.neiron.net,http://localhost:4322}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+
+  # Ollama — local AI models
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  # CRON job for recurring charges — run manually or schedule via host crontab:
+  # docker compose run --rm cron
+  cron:
+    build: .
+    profiles: ["cron"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://neiron:neiron_secret@db:5432/neiron
+      YOKASSA_SHOP_ID: ${YOKASSA_SHOP_ID}
+      YOKASSA_SECRET_KEY: ${YOKASSA_SECRET_KEY}
+    command: ["npx", "tsx", "scripts/charge-subscriptions.ts"]
+
+volumes:
+  pgdata:
+  ollama_data:

@@ -1,0 +1,27 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Telegram" section="telegram">
+
+  <h1>Подключение Telegram</h1>
+  <h2>Создание бота</h2>
+  <ol>
+    <li>Откройте <strong>@BotFather</strong> в Telegram</li>
+    <li>Отправьте <code>/newbot</code></li>
+    <li>Задайте имя бота (например, «Мой ассистент»)</li>
+    <li>Задайте username бота (например, <code>my_assistant_bot</code>)</li>
+    <li>Скопируйте токен (формат: <code>123456789:ABCdefGhIJKlmNoPQRsTUVwxyz</code>)</li>
+  </ol>
+  <h2>Подключение к Нейрон</h2>
+  <ol>
+    <li>Откройте панель управления → Каналы → Telegram</li>
+    <li>Вставьте токен бота в поле</li>
+    <li>Нажмите «Подключить»</li>
+    <li>Дождитесь статуса «Работает»</li>
+  </ol>
+  <h2>Как работает</h2>
+  <p>После подключения бот автоматически отвечает на сообщения через AI-ассистента. В личных сообщениях отвечает всем, в группах — при упоминании (@имя_бота).</p>
+  <div class="callout callout-info">Бот использует long polling — не требуется публичный URL или webhook.</div>
+
+</DocsLayout>

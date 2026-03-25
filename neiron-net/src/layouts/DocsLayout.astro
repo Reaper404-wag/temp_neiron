@@ -1,0 +1,154 @@
+---
+const { title, section } = Astro.props;
+
+const sections = [
+  {
+    title: 'Начало работы',
+    items: [
+      { slug: '', label: 'Обзор' },
+      { slug: 'quickstart', label: 'Быстрый старт' },
+      { slug: 'registration', label: 'Регистрация' },
+      { slug: 'subscription', label: 'Подписка и оплата' },
+    ]
+  },
+  {
+    title: 'Панель управления',
+    items: [
+      { slug: 'gateway', label: 'Шлюз (Gateway)' },
+      { slug: 'chat', label: 'Чат с AI' },
+      { slug: 'agents', label: 'Агенты' },
+      { slug: 'sessions', label: 'Сессии' },
+      { slug: 'skills', label: 'Навыки' },
+      { slug: 'cron', label: 'Задания (Cron)' },
+    ]
+  },
+  {
+    title: 'Каналы',
+    items: [
+      { slug: 'telegram', label: 'Telegram' },
+      { slug: 'whatsapp', label: 'WhatsApp' },
+      { slug: 'channels', label: 'Другие мессенджеры' },
+    ]
+  },
+  {
+    title: 'Интеграции',
+    items: [
+      { slug: 'google-drive', label: 'Google Drive' },
+      { slug: 'models', label: 'AI-модели' },
+      { slug: 'api', label: 'REST API' },
+      { slug: 'webhooks', label: 'Вебхуки' },
+      { slug: automation, label: Автоматизация },
+    ]
+  },
+  {
+    title: 'Дополнительно',
+    items: [
+      { slug: 'memory', label: 'Память агента' },
+      { slug: 'config', label: 'Конфигурация' },
+      { slug: 'backup', label: 'Бэкап и восстановление' },
+      { slug: 'security', label: 'Безопасность' },
+      { slug: 'troubleshooting', label: 'Решение проблем' },
+      { slug: 'faq', label: 'FAQ' },
+    ]
+  },
+  {
+    title: 'Тарифы',
+    items: [
+      { slug: 'pricing', label: 'Стандарт / Бизнес / VIP' },
+      { slug: 'limits', label: 'Лимиты и квоты' },
+    ]
+  },
+];
+
+const currentSlug = Astro.url.pathname.replace('/docs/', '').replace(/\/$/, '') || '';
+---
+
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{title} — Документация Нейрон</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; color: #1e293b; background: #f8fafc; }
+    .docs-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      background: white; border-bottom: 1px solid #e2e8f0; height: 56px;
+      display: flex; align-items: center; padding: 0 24px;
+    }
+    .docs-header-logo { font-size: 18px; font-weight: 700; color: #0f172a; text-decoration: none; }
+    .docs-header-logo span { color: #0EA5E9; }
+    .docs-header-nav { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+    .docs-header-nav a { font-size: 14px; color: #64748b; text-decoration: none; }
+    .docs-header-nav a:hover { color: #0EA5E9; }
+    .docs-layout { display: flex; min-height: 100vh; padding-top: 56px; }
+    .docs-sidebar {
+      width: 260px; flex-shrink: 0; background: white; border-right: 1px solid #e2e8f0;
+      padding: 20px 12px; position: sticky; top: 56px; height: calc(100vh - 56px); overflow-y: auto;
+    }
+    .docs-sidebar h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; font-weight: 600; margin: 16px 0 6px; padding-left: 12px; }
+    .docs-sidebar h3:first-child { margin-top: 0; }
+    .docs-sidebar a {
+      display: block; padding: 5px 12px; border-radius: 6px; font-size: 13px; color: #475569;
+      text-decoration: none; transition: all 0.15s;
+    }
+    .docs-sidebar a:hover { background: #f1f5f9; color: #0f172a; }
+    .docs-sidebar a.active { background: #eff6ff; color: #0369a1; font-weight: 500; }
+    .docs-content { flex: 1; max-width: 780px; padding: 32px 40px 64px; }
+    .docs-content h1 { font-size: 28px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+    .docs-content h2 { font-size: 20px; font-weight: 600; color: #0f172a; margin: 28px 0 10px; padding-top: 14px; border-top: 1px solid #e2e8f0; }
+    .docs-content h3 { font-size: 16px; font-weight: 600; color: #1e293b; margin: 20px 0 6px; }
+    .docs-content p { font-size: 14px; line-height: 1.7; color: #475569; margin: 10px 0; }
+    .docs-content ul, .docs-content ol { margin: 10px 0; padding-left: 20px; }
+    .docs-content li { font-size: 14px; line-height: 1.7; color: #475569; margin: 3px 0; }
+    .docs-content code { background: #f1f5f9; padding: 2px 5px; border-radius: 3px; font-size: 12px; color: #0f172a; }
+    .docs-content pre { background: #1e293b; color: #e2e8f0; padding: 14px 18px; border-radius: 8px; overflow-x: auto; margin: 14px 0; font-size: 13px; }
+    .docs-content pre code { background: none; padding: 0; color: inherit; font-size: 13px; }
+    .docs-content .callout { padding: 14px 18px; border-radius: 8px; margin: 14px 0; font-size: 14px; }
+    .docs-content .callout-info { background: #eff6ff; border-left: 4px solid #3b82f6; }
+    .docs-content .callout-warn { background: #fffbeb; border-left: 4px solid #f59e0b; }
+    .docs-content .callout-tip { background: #f0fdf4; border-left: 4px solid #22c55e; }
+    .docs-content table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13px; }
+    .docs-content th, .docs-content td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    .docs-content th { font-weight: 600; color: #0f172a; background: #f8fafc; }
+    .docs-content a { color: #0EA5E9; }
+    .docs-content a:hover { text-decoration: underline; }
+    @media (max-width: 768px) {
+      .docs-sidebar { display: none; }
+      .docs-content { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="docs-header">
+    <a href="/" class="docs-header-logo">Нейрон <span>Docs</span></a>
+    <nav class="docs-header-nav">
+      <a href="/">Главная</a>
+      <a href="/dashboard">Кабинет</a>
+      <a href="/panel/">Панель</a>
+    </nav>
+  </header>
+  <div class="docs-layout">
+    <nav class="docs-sidebar">
+      {sections.map(sec => (
+        <div>
+          <h3>{sec.title}</h3>
+          {sec.items.map(item => (
+            <a href={`/docs/${item.slug}`} class={currentSlug === item.slug ? 'active' : ''}>
+              {item.label}
+            </a>
+          ))}
+        </div>
+      ))}
+    </nav>
+    <main class="docs-content">
+      <slot />
+    </main>
+  </div>
+</body>
+</html>

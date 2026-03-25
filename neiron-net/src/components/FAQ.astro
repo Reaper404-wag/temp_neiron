@@ -1,0 +1,57 @@
+---
+const faqs = [
+  {
+    q: 'Как работает пробный период?',
+    a: 'Первые 7 дней бесплатно на тарифах Стандарт и Бизнес. При регистрации привязывается карта, но деньги не списываются. Если не отмените подписку, через 7 дней начнётся ежемесячная оплата согласно выбранному тарифу.'
+  },
+  {
+    q: 'Какие мессенджеры поддерживаются?',
+    a: 'Telegram, WhatsApp, Slack, email, ВКонтакте. Новые каналы добавляются каждый месяц. Также доступен REST API для интеграции с любым каналом.'
+  },
+  {
+    q: 'Можно ли подключить свою CRM?',
+    a: 'Да. Из коробки поддерживаются Битрикс24, AmoCRM, 1С. Любую другую CRM можно подключить через API или Zapier.'
+  },
+  {
+    q: 'Как отменить подписку?',
+    a: 'В личном кабинете, в один клик. Списания прекратятся со следующего периода. Без штрафов и скрытых условий.'
+  },
+  {
+    q: 'Есть ли API?',
+    a: 'Да. Полноценный REST API для интеграции ассистента в ваши приложения и процессы. Документация доступна после регистрации.'
+  },
+  {
+    q: 'Безопасно ли передавать данные?',
+    a: 'Все данные шифруются при передаче (TLS) и хранении. Серверы находятся в России. Соответствие 152-ФЗ о персональных данных.'
+  },
+  {
+    q: 'Сколько сотрудников могут пользоваться?',
+    a: 'Без ограничений в рамках одного аккаунта. Для корпоративных клиентов доступно разграничение ролей и прав доступа.'
+  },
+];
+---
+
+<section id="faq" class="py-20 sm:py-28 bg-brand-50/50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-brand-500 font-semibold text-sm">&gt; FAQ</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Частые вопросы</h2>
+    </div>
+
+    <div class="space-y-4">
+      {faqs.map((faq, i) => (
+        <details class="group bg-white rounded-xl border border-slate-100 overflow-hidden" open={i === 0}>
+          <summary class="flex items-center justify-between cursor-pointer px-6 py-5 text-left">
+            <span class="font-semibold text-slate-900 pr-4">{faq.q}</span>
+            <svg class="w-5 h-5 text-slate-400 flex-shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+            </svg>
+          </summary>
+          <div class="px-6 pb-5 text-slate-500 text-sm leading-relaxed border-t border-slate-50 pt-4">
+            {faq.a}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

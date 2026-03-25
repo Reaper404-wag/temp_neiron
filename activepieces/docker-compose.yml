@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  activepieces:
+    image: activepieces/activepieces:latest
+    restart: unless-stopped
+    ports:
+      - "8070:80"
+    environment:
+      - AP_ENGINE_EXECUTABLE_PATH=dist/packages/engine/main.js
+      - AP_ENVIRONMENT=prod
+      - AP_FRONTEND_URL=https://neiron.net/flow
+      - AP_WEBHOOK_TIMEOUT_SECONDS=30
+      - AP_TRIGGER_DEFAULT_POLL_INTERVAL=5
+      - AP_POSTGRES_DATABASE=activepieces
+      - AP_POSTGRES_HOST=ap-postgres
+      - AP_POSTGRES_PORT=5432
+      - AP_POSTGRES_USERNAME=activepieces
+      - AP_POSTGRES_PASSWORD=activepieces_secret
+      - AP_EXECUTION_MODE=UNSANDBOXED
+      - AP_TELEMETRY_ENABLED=false
+      - AP_TEMPLATES_SOURCE_URL=
+      - AP_ENCRYPTION_KEY=6603053ffd121671928b0022a2b6d2eb
+      - AP_JWT_SECRET=36f3946b915ad5863adbb390b7c4cde3
+      - AP_SIGN_UP_ENABLED=true
+      - AP_REDIS_HOST=ap-redis
+      - AP_REDIS_PORT=6379
+    depends_on:
+      ap-postgres:
+        condition: service_healthy
+      ap-redis:
+        condition: service_healthy
+
+  ap-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: activepieces
+      POSTGRES_PASSWORD: activepieces_secret
+      POSTGRES_DB: activepieces
+    volumes:
+      - ap-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U activepieces -d activepieces"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ap-redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ap-redis:/data
+
+volumes:
+  ap-pgdata:
+  ap-redis:

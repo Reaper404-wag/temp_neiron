@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Автоматизация" section="automation">
+  <h1>Автоматизация (Workflow Builder)</h1>
+  <p>Визуальный конструктор автоматизаций позволяет создавать цепочки действий без написания кода.</p>
+
+  <h2>Как это работает</h2>
+  <ol>
+    <li>Перейдите в <a href="/automation">Автоматизацию</a> или нажмите вкладку в Личном кабинете</li>
+    <li>Создайте новый workflow (поток)</li>
+    <li>Добавьте триггер — что запускает автоматизацию (webhook, расписание, событие)</li>
+    <li>Добавьте действия — что нужно сделать (отправить сообщение, записать в таблицу, вызвать AI)</li>
+    <li>Активируйте workflow</li>
+  </ol>
+
+  <h2>Использование Нейрон AI в workflow</h2>
+  <p>Добавьте блок HTTP Request со следующими параметрами:</p>
+  <table>
+    <tr><th>Параметр</th><th>Значение</th></tr>
+    <tr><td>URL</td><td><code>https://neiron.net/api/ai/complete</code></td></tr>
+    <tr><td>Метод</td><td>POST</td></tr>
+    <tr><td>Headers</td><td><code>Content-Type: application/json</code></td></tr>
+  </table>
+  <p>Тело запроса:</p>
+  <pre><code>&#123;
+  "prompt": "Ваш текст или данные из предыдущего шага",
+  "apiKey": "ВАШ_API_КЛЮЧ",
+  "model": "claude-haiku-4-5",
+  "systemPrompt": "Ты помощник..."
+&#125;</code></pre>
+
+  <h2>Примеры workflow</h2>
+  <h3>Обработка заявок</h3>
+  <p>Webhook (форма с сайта) → Нейрон AI (квалификация лида) → Google Sheets (запись) → Telegram (уведомление менеджера)</p>
+
+  <h3>Утренняя сводка</h3>
+  <p>Расписание (09:00) → Gmail (непрочитанные письма) → Нейрон AI (сводка) → Telegram (отправка)</p>
+
+  <h3>Ответ клиенту</h3>
+  <p>Telegram (входящее сообщение) → Нейрон AI (генерация ответа) → Telegram (отправка ответа)</p>
+
+  <h2>Доступные интеграции</h2>
+  <p>280+ интеграций: Google Sheets, Slack, Discord, Gmail, Notion, Trello, HubSpot, Stripe, Telegram и другие.</p>
+</DocsLayout>

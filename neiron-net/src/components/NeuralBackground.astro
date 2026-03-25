@@ -1,0 +1,287 @@
+---
+---
+
+<canvas id="neural-bg" class="absolute inset-0 -z-10 w-full h-full"></canvas>
+
+<script>
+  const canvas = document.getElementById('neural-bg') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+
+  // Config
+  const NODE_COUNT_DESKTOP = 80;
+  const NODE_COUNT_MOBILE = 35;
+  const CONNECTION_DISTANCE = 180;
+  const PULSE_SPEED = 0.01;
+  const NODE_SPEED = 0.25;
+  const MOUSE_RADIUS = 220;
+
+  // Brand colors
+  const BRAND = { r: 14, g: 165, b: 233 };  // #0EA5E9
+  const ACCENT = { r: 20, g: 184, b: 166 };  // #14B8A6
+
+  let width = 0;
+  let height = 0;
+  let mouseX = -1000;
+  let mouseY = -1000;
+  let animId = 0;
+  let nodes: Node[] = [];
+  let pulses: Pulse[] = [];
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  interface Node {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    radius: number;
+    glow: number;       // current glow intensity 0..1
+    glowTarget: number; // target glow
+  }
+
+  interface Pulse {
+    fromIdx: number;
+    toIdx: number;
+    progress: number; // 0..1
+    speed: number;
+  }
+
+  function lerp(a: number, b: number, t: number) {
+    return a + (b - a) * t;
+  }
+
+  function lerpColor(t: number) {
+    const r = Math.round(lerp(BRAND.r, ACCENT.r, t));
+    const g = Math.round(lerp(BRAND.g, ACCENT.g, t));
+    const b = Math.round(lerp(BRAND.b, ACCENT.b, t));
+    return { r, g, b };
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement!.getBoundingClientRect();
+    width = rect.width;
+    height = rect.height;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initNodes() {
+    // Scale node count by area so density stays consistent
+    const area = width * height;
+    const baseDensity = width < 768 ? NODE_COUNT_MOBILE / (768 * 600) : NODE_COUNT_DESKTOP / (1280 * 700);
+    const count = Math.max(width < 768 ? NODE_COUNT_MOBILE : NODE_COUNT_DESKTOP, Math.round(area * baseDensity));
+    nodes = [];
+    for (let i = 0; i < count; i++) {
+      nodes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * NODE_SPEED,
+        vy: (Math.random() - 0.5) * NODE_SPEED,
+        radius: 2 + Math.random() * 2,
+        glow: 0,
+        glowTarget: 0,
+      });
+    }
+  }
+
+  function spawnPulse() {
+    if (nodes.length < 2) return;
+    const fromIdx = Math.floor(Math.random() * nodes.length);
+    let bestIdx = -1;
+    let bestDist = Infinity;
+
+    // Find a connected neighbor
+    for (let i = 0; i < nodes.length; i++) {
+      if (i === fromIdx) continue;
+      const dx = nodes[i].x - nodes[fromIdx].x;
+      const dy = nodes[i].y - nodes[fromIdx].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONNECTION_DISTANCE && dist < bestDist) {
+        bestDist = dist;
+        bestIdx = i;
+      }
+    }
+
+    if (bestIdx >= 0) {
+      pulses.push({
+        fromIdx,
+        toIdx: bestIdx,
+        progress: 0,
+        speed: PULSE_SPEED + Math.random() * 0.006,
+      });
+      nodes[fromIdx].glowTarget = 1;
+    }
+  }
+
+  function update() {
+    // Move nodes
+    for (const n of nodes) {
+      n.x += n.vx;
+      n.y += n.vy;
+
+      // Bounce off edges with padding
+      if (n.x < 0 || n.x > width) n.vx *= -1;
+      if (n.y < 0 || n.y > height) n.vy *= -1;
+      n.x = Math.max(0, Math.min(width, n.x));
+      n.y = Math.max(0, Math.min(height, n.y));
+
+      // Glow decay
+      n.glow = lerp(n.glow, n.glowTarget, 0.05);
+      n.glowTarget *= 0.97;
+    }
+
+    // Update pulses
+    for (let i = pulses.length - 1; i >= 0; i--) {
+      pulses[i].progress += pulses[i].speed;
+      if (pulses[i].progress >= 1) {
+        // Pulse arrived — light up target node
+        nodes[pulses[i].toIdx].glowTarget = 1;
+        pulses.splice(i, 1);
+      }
+    }
+
+    // Spawn pulses randomly
+    if (Math.random() < 0.06) {
+      spawnPulse();
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw connections
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[j].x - nodes[i].x;
+        const dy = nodes[j].y - nodes[i].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist > CONNECTION_DISTANCE) continue;
+
+        const alpha = (1 - dist / CONNECTION_DISTANCE) * 0.2;
+
+        // Mouse proximity boost
+        const midX = (nodes[i].x + nodes[j].x) / 2;
+        const midY = (nodes[i].y + nodes[j].y) / 2;
+        const mouseDist = Math.sqrt((midX - mouseX) ** 2 + (midY - mouseY) ** 2);
+        const mouseBoost = mouseDist < MOUSE_RADIUS ? (1 - mouseDist / MOUSE_RADIUS) * 0.3 : 0;
+
+        const t = (i + j) / (nodes.length * 2);
+        const col = lerpColor(t);
+        ctx.beginPath();
+        ctx.moveTo(nodes[i].x, nodes[i].y);
+        ctx.lineTo(nodes[j].x, nodes[j].y);
+        ctx.strokeStyle = `rgba(${col.r},${col.g},${col.b},${alpha + mouseBoost})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    // Draw pulses
+    for (const p of pulses) {
+      const from = nodes[p.fromIdx];
+      const to = nodes[p.toIdx];
+      const x = lerp(from.x, to.x, p.progress);
+      const y = lerp(from.y, to.y, p.progress);
+      const col = lerpColor(p.progress);
+
+      ctx.beginPath();
+      ctx.arc(x, y, 3, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${col.r},${col.g},${col.b},0.9)`;
+      ctx.fill();
+
+      // Glow around pulse
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, 12);
+      gradient.addColorStop(0, `rgba(${col.r},${col.g},${col.b},0.4)`);
+      gradient.addColorStop(1, `rgba(${col.r},${col.g},${col.b},0)`);
+      ctx.beginPath();
+      ctx.arc(x, y, 12, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+    }
+
+    // Draw nodes
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      const t = i / nodes.length;
+      const col = lerpColor(t);
+
+      // Mouse proximity glow
+      const mouseDist = Math.sqrt((n.x - mouseX) ** 2 + (n.y - mouseY) ** 2);
+      const mouseGlow = mouseDist < MOUSE_RADIUS ? (1 - mouseDist / MOUSE_RADIUS) : 0;
+      const totalGlow = Math.min(1, n.glow + mouseGlow);
+
+      // Node glow halo
+      if (totalGlow > 0.05) {
+        const glowRadius = n.radius + 8 * totalGlow;
+        const gradient = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, glowRadius);
+        gradient.addColorStop(0, `rgba(${col.r},${col.g},${col.b},${0.3 * totalGlow})`);
+        gradient.addColorStop(1, `rgba(${col.r},${col.g},${col.b},0)`);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, glowRadius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+      }
+
+      // Node dot
+      const baseAlpha = 0.4 + 0.5 * totalGlow;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${col.r},${col.g},${col.b},${baseAlpha})`;
+      ctx.fill();
+    }
+  }
+
+  function loop() {
+    update();
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  function init() {
+    resize();
+    initNodes();
+    if (!reducedMotion) {
+      loop();
+    } else {
+      // Static frame for reduced motion
+      for (let i = 0; i < 5; i++) spawnPulse();
+      draw();
+    }
+  }
+
+  // Mouse tracking (desktop only)
+  canvas.parentElement!.addEventListener('mousemove', (e) => {
+    const rect = canvas.parentElement!.getBoundingClientRect();
+    mouseX = e.clientX - rect.left;
+    mouseY = e.clientY - rect.top;
+  });
+
+  canvas.parentElement!.addEventListener('mouseleave', () => {
+    mouseX = -1000;
+    mouseY = -1000;
+  });
+
+  // Resize handler
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      resize();
+      initNodes();
+    }, 200);
+  });
+
+  // Pause when not visible
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animId);
+    } else if (!reducedMotion) {
+      loop();
+    }
+  });
+
+  init();
+</script>

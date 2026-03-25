@@ -1,0 +1,8 @@
+{
+  ollama: {
+    provider: ollama,
+    baseUrl: http://host.docker.internal:11434,
+    token: dummy,
+    source: manual
+  }
+}

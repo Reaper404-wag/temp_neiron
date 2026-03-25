@@ -1,0 +1,23 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Безопасность" section="security">
+
+  <h1>Безопасность</h1>
+  <h2>Изоляция данных</h2>
+  <p>Каждый пользователь получает изолированный Docker-контейнер. Данные одного пользователя недоступны другим.</p>
+  <h2>Аутентификация</h2>
+  <ul>
+    <li>Сайт — email + пароль (Better Auth)</li>
+    <li>API — API-ключи с rate limiting</li>
+    <li>Панель — Gateway Token</li>
+  </ul>
+  <h2>Шифрование</h2>
+  <ul>
+    <li>HTTPS (TLS 1.3, Let's Encrypt)</li>
+    <li>WebSocket через WSS</li>
+    <li>Пароли хешируются (bcrypt)</li>
+  </ul>
+
+</DocsLayout>

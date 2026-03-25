@@ -1,0 +1,90 @@
+---
+const integrations = [
+  {
+    name: 'Telegram',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#2AABEE"/><path d="M10.9 23.3c6.7-2.9 11.2-4.8 13.4-5.8 6.4-2.7 7.7-3.1 8.6-3.1.2 0 .6 0 .8.3.2.2.3.5.3.7 0 .3 0 .5-.1.8-.5 5.6-2.8 19.1-3.9 25.4-.5 2.6-1.4 3.5-2.4 3.6-2 .2-3.5-1.3-5.5-2.6-3 -2-4.8-3.2-7.7-5.2-3.4-2.2-1.2-3.5.7-5.5.5-.5 9.4-8.6 9.6-9.4 0-.1 0-.4-.2-.5-.2-.2-.4-.1-.6-.1-.3.1-4.6 2.9-12.9 8.5-1.2.8-2.3 1.3-3.3 1.2-1.1 0-3.2-.6-4.8-1.1-1.9-.7-3.5-1-3.3-2.2.1-.6.7-1.2 2-1.8l-.7-.2Z" fill="#fff"/></svg>`,
+  },
+  {
+    name: 'WhatsApp',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="24" fill="#25D366"/><path d="M34.6 13.4A14.8 14.8 0 0 0 24 9.2C16.8 9.2 11 15 11 22.2c0 2.3.6 4.5 1.7 6.5L11 38l9.6-2.5c1.9 1 4 1.6 6.2 1.6h0c7.2 0 13-5.8 13-13a14.8 14.8 0 0 0-5.2-10.7Zm-10.6 20c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a11 11 0 0 1-1.7-5.9c0-6 4.9-10.9 10.9-10.9a10.9 10.9 0 0 1 10.9 10.9c0 6-4.9 10.9-10.8 10.9Zm6-8.2c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2s-.8 1.1-1 1.3c-.2.2-.3.2-.6.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-2-1.8-2.3-.2-.3 0-.5.1-.7.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2.1-.3 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4 0-.2-.2-.3-.5-.4Z" fill="#fff"/></svg>`,
+  },
+  {
+    name: 'Slack',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M13.2 28.8a3.6 3.6 0 1 1-3.6-3.6h3.6v3.6Zm1.8 0a3.6 3.6 0 1 1 7.2 0v9a3.6 3.6 0 1 1-7.2 0v-9Z" fill="#E01E5A"/><path d="M19.2 13.2a3.6 3.6 0 1 1 3.6-3.6v3.6h-3.6Zm0 1.8a3.6 3.6 0 1 1 0 7.2h-9a3.6 3.6 0 1 1 0-7.2h9Z" fill="#36C5F0"/><path d="M34.8 19.2a3.6 3.6 0 1 1 3.6 3.6h-3.6v-3.6Zm-1.8 0a3.6 3.6 0 1 1-7.2 0v-9a3.6 3.6 0 1 1 7.2 0v9Z" fill="#2EB67D"/><path d="M28.8 34.8a3.6 3.6 0 1 1-3.6 3.6v-3.6h3.6Zm0-1.8a3.6 3.6 0 1 1 0-7.2h9a3.6 3.6 0 1 1 0 7.2h-9Z" fill="#ECB22E"/></svg>`,
+  },
+  {
+    name: '1С',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#FFD800"/><text x="24" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="24" fill="#1A1A1A">1С</text></svg>`,
+  },
+  {
+    name: 'Битрикс24',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#2FC7F7"/><path d="M14 16c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v16c0 1.1-.9 2-2 2H16c-1.1 0-2-.9-2-2V16Z" fill="#fff" opacity=".3"/><text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="11" fill="#fff">Б24</text></svg>`,
+  },
+  {
+    name: 'AmoCRM',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#3C3C3C"/><path d="M15 33l9-18 9 18" stroke="#4DC9F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="24" cy="20" r="3" fill="#4DC9F6"/></svg>`,
+  },
+  {
+    name: 'Google',
+    svg: `<svg viewBox="0 0 48 48"><path d="M43.6 20H24v8.5h11.1C33.9 33.5 29.5 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9l6.2-6.2C34.2 5.2 29.4 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21c11 0 20-8 20-21 0-1.4-.2-2.7-.4-4Z" fill="#4285F4"/><path d="M6.3 14.7l7.2 5.3C15.2 16.4 19.2 14 24 14c3 0 5.7 1.1 7.8 2.9l6.2-6.2C34.2 7.2 29.4 5 24 5c-7.2 0-13.4 4.1-16.7 10l-1-.3Z" fill="#EA4335"/><path d="M24 43c5.2 0 9.8-1.7 13.4-4.7l-6.6-5.4C28.7 34.8 26.5 36 24 36c-5.4 0-9.9-3.5-11.5-8.3l-7.2 5.5C8.5 39 15.7 43 24 43Z" fill="#34A853"/><path d="M43.6 20H24v8.5h11.1c-1 3-3 5.5-5.8 7.1l6.6 5.4C39.5 37.7 44 31.5 44 24c0-1.4-.2-2.7-.4-4Z" fill="#FBBC05"/></svg>`,
+  },
+  {
+    name: 'Notion',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#fff" stroke="#E5E5E5" stroke-width="1"/><path d="M14.3 11.6l14.3-1.1c1.7-.1 2.2 0 3.3.7l4.5 3.2c.8.5 1 .7 1 1.3v20.9c0 1.1-.4 1.8-1.9 1.9l-17.2 1c-1.1.1-1.6 0-2.2-.7l-3.5-4.5c-.7-.9-.9-1.5-.9-2.3V13.5c0-1.1.4-1.8 2.6-1.9Z" fill="#fff" stroke="#000" stroke-width="1.2"/><path d="M28.5 14.8v18.7c0 1-.5 1.5-1.6 1.5l-12.4.7c-.8 0-1.2-.4-1.2-1.1V16.2c0-.7.3-1.1 1-1.2l13-1c.8-.1 1.2.3 1.2 .8Zm-2.3 1.5l-9.5.6v15.8l7.8-.5c.9-.1 1.7-.3 1.7-1.2V16.3Z" fill="#000"/></svg>`,
+  },
+  {
+    name: 'Trello',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#0079BF"/><rect x="10" y="10" width="12" height="26" rx="2" fill="#fff"/><rect x="26" y="10" width="12" height="18" rx="2" fill="#fff"/></svg>`,
+  },
+  {
+    name: 'Jira',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M43.3 22.9L25.1 4.7 24 3.6 10.3 17.3l-3.6 3.6a1.2 1.2 0 0 0 0 1.7l9.8 9.8L24 40l13.7-13.7.4-.4 5.2-5.2a1.2 1.2 0 0 0 0-1.8ZM24 29.4l-5.4-5.4L24 18.6l5.4 5.4L24 29.4Z" fill="#2684FF"/></svg>`,
+  },
+  {
+    name: 'Email',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#6366F1"/><path d="M12 16l12 9 12-9M12 16v16h24V16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`,
+  },
+  {
+    name: 'ВКонтакте',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#0077FF"/><path d="M25.5 34c-8.7 0-13.7-6-13.9-16h4.4c.1 7.3 3.4 10.4 5.9 11V18h4.1v6.3c2.5-.3 5.1-3.2 6-6.3h4.1c-.7 3.8-3.6 6.7-5.7 7.9 2.1 1 5.4 3.5 6.7 8.1h-4.5c-1-3.2-3.5-5.6-6.6-5.9V34h-.5Z" fill="#fff"/></svg>`,
+  },
+  {
+    name: 'CalDAV',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#EF4444"/><rect x="10" y="14" width="28" height="24" rx="3" stroke="#fff" stroke-width="2.5" fill="none"/><path d="M10 20h28" stroke="#fff" stroke-width="2.5"/><path d="M17 10v8M31 10v8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="19" cy="28" r="2" fill="#fff"/><circle cx="29" cy="28" r="2" fill="#fff"/><circle cx="24" cy="33" r="2" fill="#fff"/></svg>`,
+  },
+  {
+    name: 'Google Sheets',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><path d="M28 4H14a4 4 0 0 0-4 4v32a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V14L28 4Z" fill="#0F9D58"/><path d="M28 4v10h10" fill="#87CEAC"/><rect x="14" y="22" width="20" height="14" rx="1" fill="#fff"/><path d="M14 26h20M14 30h20M14 34h20M22 22v14M30 22v14" stroke="#0F9D58" stroke-width="1"/></svg>`,
+  },
+  {
+    name: 'Zapier',
+    svg: `<svg viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="8" fill="#FF4F00"/><path d="M33.5 21.5H27l4.6-4.6-2.5-2.5L24.5 19V12.5h-3.5V19l-4.6-4.6-2.5 2.5 4.6 4.6H12v3.5h6.5l-4.6 4.6 2.5 2.5 4.6-4.6v6.5h3.5V27.5l4.6 4.6 2.5-2.5-4.6-4.6H33.5v-3.5Z" fill="#fff"/></svg>`,
+  },
+];
+---
+
+<section id="integrations" class="py-20 sm:py-28 bg-brand-50/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <span class="text-brand-500 font-semibold text-sm">&gt; Интеграции</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900">Работает со всем, что вы используете</h2>
+      <p class="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">Подключите ваши инструменты за пару кликов</p>
+    </div>
+
+    <div class="grid grid-cols-3 sm:grid-cols-5 gap-4 sm:gap-6 max-w-4xl mx-auto">
+      {integrations.map((item) => (
+        <div class="group flex flex-col items-center gap-3 p-4 sm:p-5 rounded-xl bg-white border border-slate-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-default">
+          <div class="w-12 h-12 grayscale group-hover:grayscale-0 opacity-70 group-hover:opacity-100 transition-all duration-300">
+            <Fragment set:html={item.svg} />
+          </div>
+          <span class="text-xs font-medium text-slate-500 group-hover:text-slate-900 transition-colors text-center">{item.name}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-10 text-center text-slate-500">
+      Более <span class="font-semibold text-brand-600">30 интеграций</span> доступно
+      
+    </p>
+  </div>
+</section>

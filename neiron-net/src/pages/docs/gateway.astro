@@ -1,0 +1,29 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout title="Шлюз (Gateway)" section="gateway">
+
+  <h1>Шлюз (Gateway)</h1>
+  <p>Шлюз — это ваш персональный AI-контейнер. Каждый пользователь получает изолированный шлюз с собственными данными, агентами и настройками.</p>
+  <h2>Создание шлюза</h2>
+  <p>В <a href="/dashboard">Личном кабинете</a> → вкладка «Шлюз» → «Создать шлюз».</p>
+  <h2>Управление</h2>
+  <ul>
+    <li><strong>Запустить</strong> — запускает контейнер</li>
+    <li><strong>Остановить</strong> — останавливает (данные сохраняются)</li>
+    <li><strong>Открыть панель</strong> — открывает веб-интерфейс управления</li>
+    <li><strong>Бэкап</strong> — скачивает архив данных</li>
+    <li><strong>Удалить</strong> — удаляет контейнер и все данные</li>
+  </ul>
+  <h2>Технические характеристики</h2>
+  <table>
+    <tr><th>Параметр</th><th>Значение</th></tr>
+    <tr><td>Оперативная память</td><td>2 GB</td></tr>
+    <tr><td>CPU</td><td>1 ядро</td></tr>
+    <tr><td>Хранилище</td><td>Неограниченное (bind mount)</td></tr>
+    <tr><td>AI-модель по умолчанию</td><td>Claude Haiku 4.5</td></tr>
+    <tr><td>Fallback модели</td><td>Mistral Small 22B, DeepSeek R1 14B (Ollama)</td></tr>
+  </table>
+
+</DocsLayout>

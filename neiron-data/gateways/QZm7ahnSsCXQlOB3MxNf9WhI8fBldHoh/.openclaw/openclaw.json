@@ -1,0 +1,55 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "bind": "lan",
+    "trustedProxies": [
+      "172.16.0.0/12",
+      "10.0.0.0/8",
+      "192.168.0.0/16",
+      "127.0.0.1"
+    ],
+    "auth": {
+      "mode": "token",
+      "token": "e61e9295f36b1986a03cc31afff90a3cb92db8e5947e2634da6560e0d769ed7e"
+    },
+    "controlUi": {
+      "enabled": true,
+      "allowInsecureAuth": true,
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789",
+        "https://app.neiron.net",
+        "https://neiron.net",
+        "http://10.20.10.38:4322",
+        "http://10.20.10.38:4321"
+      ]
+    },
+    "http": {
+      "endpoints": {
+        "chatCompletions": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "8641944510:AAEan-hbh4nUt-GGoA1oEJDrhmwg3G5vCZg",
+      "dmPolicy": "open",
+      "allowFrom": [
+        "*"
+      ],
+      "groupPolicy": "open",
+      "groupAllowFrom": [
+        "*"
+      ],
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    }
+  }
+}

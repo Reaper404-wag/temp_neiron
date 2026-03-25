@@ -1,0 +1,1101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+---
+
+<Layout title="Личный кабинет — Нейрон" noindex>
+  <Header />
+
+  <!-- Loading -->
+  <div id="dash-loading" class="min-h-screen flex items-center justify-center pt-16">
+    <div class="text-center">
+      <div class="w-10 h-10 border-4 border-brand-200 border-t-brand-500 rounded-full animate-spin mx-auto"></div>
+      <p class="mt-4 text-slate-400 text-sm">Загрузка...</p>
+    </div>
+  </div>
+
+  <!-- Not auth -->
+  <div id="dash-noauth" class="hidden min-h-screen flex items-center justify-center pt-16">
+    <div class="text-center">
+      <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+        </svg>
+      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Войдите в аккаунт</h2>
+      <p class="text-slate-500 mb-6">Для доступа к личному кабинету необходимо авторизоваться</p>
+      <a href="/" class="inline-flex items-center px-6 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold">
+        На главную
+      </a>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dash-app" class="hidden pt-16 min-h-screen bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <!-- Top bar -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 class="text-2xl font-bold text-slate-900">Личный кабинет</h1>
+          <p class="text-sm text-slate-500 mt-1">Управляйте подпиской и настройками</p>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex gap-1 bg-white rounded-xl border border-slate-200 p-1 mb-8 overflow-x-auto">
+        <button data-tab="overview" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+          Обзор
+        </button>
+        <button data-tab="subscription" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+          Подписка
+        </button>
+        <button data-tab="payments" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+          Платежи
+        </button>
+        <button data-tab="apikeys" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" /></svg>
+          API-ключи
+        </button>
+        <button data-tab="connect" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" /></svg>
+          Подключение
+        </button>
+        <button data-tab="settings" class="dash-tab flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+          Настройки
+        </button>
+      </div>
+
+      <!-- Tab: Overview -->
+      <div id="panel-overview" class="dash-panel space-y-6">
+        <div class="bg-gradient-to-r from-brand-500 to-accent-500 rounded-2xl p-6 sm:p-8 text-white">
+          <h2 class="text-xl font-bold mb-1">Добро пожаловать, <span id="ov-name"></span>!</h2>
+          <p class="text-brand-100 text-sm" id="ov-email-text"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <p class="text-xs text-slate-400 font-medium mb-1">Тариф</p>
+            <p class="text-lg font-bold text-slate-900" id="ov-plan">-</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <p class="text-xs text-slate-400 font-medium mb-1">Статус</p>
+            <p class="text-lg font-bold" id="ov-status">-</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <p class="text-xs text-slate-400 font-medium mb-1">Доступ до</p>
+            <p class="text-lg font-bold text-slate-900" id="ov-until">-</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-5">
+            <p class="text-xs text-slate-400 font-medium mb-1">Аккаунт создан</p>
+            <p class="text-lg font-bold text-slate-900" id="ov-created">-</p>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-900 mb-4">Быстрые действия</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="switchDashTab('subscription')" class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors text-left">
+              <div class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900">Управление подпиской</p>
+                <p class="text-xs text-slate-400">Тариф, отмена, продление</p>
+              </div>
+            </button>
+            <button onclick="switchDashTab('payments')" class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors text-left">
+              <div class="w-8 h-8 rounded-lg bg-accent-50 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-accent-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900">История платежей</p>
+                <p class="text-xs text-slate-400">Все списания</p>
+              </div>
+            </button>
+            <button onclick="switchDashTab('settings')" class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors text-left">
+              <div class="w-8 h-8 rounded-lg bg-violet-50 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281" /></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900">Настройки</p>
+                <p class="text-xs text-slate-400">Профиль и пароль</p>
+              </div>
+            </button>
+            <a href="mailto:help@neiron.net" class="flex items-center gap-3 p-3 rounded-lg border border-slate-100 hover:bg-slate-50 transition-colors text-left">
+              <div class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" /></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-900">Поддержка</p>
+                <p class="text-xs text-slate-400">help@neiron.net</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Subscription -->
+      <div id="panel-subscription" class="dash-panel hidden space-y-6">
+        <!-- Current plan -->
+        <div id="sub-active-section" class="space-y-6">
+          <div class="bg-white rounded-xl border border-slate-200 p-6">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Текущий тариф</h3>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="text-xl font-bold text-slate-900" id="sub-plan-name">-</span>
+                  <span id="sub-badge" class="px-3 py-1 rounded-full text-xs font-bold">-</span>
+                </div>
+                <p class="text-sm text-slate-500" id="sub-price-text"></p>
+              </div>
+              <div id="sub-actions" class="flex flex-wrap gap-2">
+                <!-- Buttons inserted dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Details -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Детали подписки</h3>
+            <div class="divide-y divide-slate-100">
+              <div class="flex justify-between py-3">
+                <span class="text-sm text-slate-500">Статус</span>
+                <span class="text-sm font-medium" id="sub-status-text">-</span>
+              </div>
+              <div class="flex justify-between py-3" id="sub-trial-row">
+                <span class="text-sm text-slate-500">Пробный период до</span>
+                <span class="text-sm font-medium text-slate-900" id="sub-trial-end">-</span>
+              </div>
+              <div class="flex justify-between py-3" id="sub-period-row">
+                <span class="text-sm text-slate-500">Текущий период до</span>
+                <span class="text-sm font-medium text-slate-900" id="sub-period-end">-</span>
+              </div>
+              <div class="flex justify-between py-3" id="sub-next-charge-row">
+                <span class="text-sm text-slate-500">Следующее списание</span>
+                <span class="text-sm font-medium text-slate-900" id="sub-next-charge">-</span>
+              </div>
+              <div class="flex justify-between py-3" id="sub-cancelled-row" style="display:none">
+                <span class="text-sm text-slate-500">Отменена</span>
+                <span class="text-sm font-medium text-red-600" id="sub-cancelled-at">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Change plan section -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6" id="sub-change-section">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Сменить тариф</h3>
+            <div id="change-plan-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Standard card -->
+              <div id="change-card-standard" class="relative rounded-xl border-2 p-5 transition-all cursor-pointer hover:shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-base font-bold text-slate-900">Стандарт</h4>
+                  <span id="change-badge-standard" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700">Текущий</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Для малого бизнеса</p>
+                <div class="flex items-baseline gap-1 mb-3">
+                  <span class="text-2xl font-extrabold text-slate-900">2 900</span>
+                  <span class="text-xs text-slate-500">руб/мес</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> 100 запросов/мин API</li>
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> 5 интеграций</li>
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Email-поддержка</li>
+                </ul>
+                <button onclick="changePlan('standard')" id="change-btn-standard" class="w-full py-2.5 rounded-lg bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+                  Переключить
+                </button>
+              </div>
+              <!-- Business card -->
+              <div id="change-card-business" class="relative rounded-xl border-2 p-5 transition-all cursor-pointer hover:shadow-md">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="text-base font-bold text-slate-900">Бизнес</h4>
+                  <span id="change-badge-business" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-accent-100 text-accent-700">Текущий</span>
+                </div>
+                <p class="text-sm text-slate-500 mb-3">Для растущих компаний</p>
+                <div class="flex items-baseline gap-1 mb-3">
+                  <span class="text-2xl font-extrabold text-slate-900">30 000</span>
+                  <span class="text-xs text-slate-500">руб/мес</span>
+                </div>
+                <ul class="space-y-1.5 text-xs text-slate-600 mb-4">
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> 1 000 запросов/мин API</li>
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Все интеграции + API</li>
+                  <li class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Приоритетная поддержка</li>
+                </ul>
+                <button onclick="changePlan('business')" id="change-btn-business" class="w-full py-2.5 rounded-lg bg-gradient-to-r from-brand-500 to-accent-500 text-white text-sm font-semibold hover:from-brand-600 hover:to-accent-600 transition-all">
+                  Переключить
+                </button>
+              </div>
+            </div>
+            <div id="change-plan-msg" class="mt-4 text-sm hidden"></div>
+            <p class="mt-3 text-xs text-slate-400">Новая стоимость будет применена при следующем списании.</p>
+          </div>
+
+          <!-- Cancel section -->
+          <div class="bg-white rounded-xl border border-slate-200 p-6" id="sub-cancel-section">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-2">Отмена подписки</h3>
+            <p class="text-sm text-slate-500 mb-4">При отмене доступ сохранится до конца оплаченного периода. Данные не удаляются.</p>
+            <button id="cancel-sub-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-red-200 text-red-600 text-sm font-semibold hover:bg-red-50 transition-colors">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+              Отменить подписку
+            </button>
+          </div>
+        </div>
+
+        <!-- No subscription — choose plan -->
+        <div id="sub-empty" class="hidden">
+          <div class="bg-white rounded-xl border border-slate-200 p-8 text-center mb-6">
+            <div class="w-16 h-16 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-4">
+              <svg class="w-8 h-8 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Нет активной подписки</h3>
+            <p class="text-sm text-slate-500 mb-6">Выберите тариф и получите 7 дней бесплатно</p>
+          </div>
+
+          <!-- Plan cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white rounded-xl border border-slate-200 p-6">
+              <h4 class="text-lg font-bold text-slate-900 mb-1">Стандарт</h4>
+              <p class="text-sm text-slate-400 mb-4">Для малого бизнеса</p>
+              <div class="flex items-baseline gap-1 mb-4">
+                <span class="text-3xl font-extrabold text-slate-900">2 900</span>
+                <span class="text-sm text-slate-500">руб/мес</span>
+              </div>
+              <ul class="space-y-2 mb-6 text-sm text-slate-600">
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Безлимитные сообщения</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Все мессенджеры</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> 5 интеграций</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Email-поддержка</li>
+              </ul>
+              <button onclick="subscribePlan('standard')" class="w-full py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-slate-800 transition-colors">
+                Начать бесплатно
+              </button>
+              <p class="text-xs text-slate-400 text-center mt-2">7 дней бесплатно, затем 2 900 руб/мес</p>
+            </div>
+
+            <div class="bg-white rounded-xl border-2 border-brand-300 p-6 relative">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 text-white text-xs font-bold">Популярный</span>
+              </div>
+              <h4 class="text-lg font-bold text-slate-900 mb-1">Бизнес</h4>
+              <p class="text-sm text-slate-400 mb-4">Для растущих компаний</p>
+              <div class="flex items-baseline gap-1 mb-4">
+                <span class="text-3xl font-extrabold text-slate-900">30 000</span>
+                <span class="text-sm text-slate-500">руб/мес</span>
+              </div>
+              <ul class="space-y-2 mb-6 text-sm text-slate-600">
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Все интеграции</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Кастомные сценарии + API</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> До 10 ассистентов</li>
+                <li class="flex items-center gap-2"><svg class="w-4 h-4 text-accent-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg> Приоритетная поддержка</li>
+              </ul>
+              <button onclick="subscribePlan('business')" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold hover:from-brand-600 hover:to-accent-600 transition-all">
+                Начать бесплатно
+              </button>
+              <p class="text-xs text-slate-400 text-center mt-2">7 дней бесплатно, затем 30 000 руб/мес</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Payments -->
+      <div id="panel-payments" class="dash-panel hidden space-y-6">
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div class="p-6 border-b border-slate-100">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide">История платежей</h3>
+          </div>
+          <div id="payments-list">
+            <div class="p-8 text-center text-sm text-slate-400" id="payments-empty">
+              Платежей пока нет
+            </div>
+            <table id="payments-table" class="hidden w-full">
+              <thead>
+                <tr class="border-b border-slate-100 text-left">
+                  <th class="px-6 py-3 text-xs font-semibold text-slate-400 uppercase">Дата</th>
+                  <th class="px-6 py-3 text-xs font-semibold text-slate-400 uppercase">Сумма</th>
+                  <th class="px-6 py-3 text-xs font-semibold text-slate-400 uppercase">Статус</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: API Keys -->
+      <div id="panel-apikeys" class="dash-panel hidden space-y-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide">API-ключи</h3>
+              <p class="text-sm text-slate-500 mt-1">Используйте ключи для доступа к API Нейрон</p>
+            </div>
+            <button id="create-key-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-500 to-accent-500 text-white text-sm font-semibold hover:from-brand-600 hover:to-accent-600 transition-all">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              Создать ключ
+            </button>
+          </div>
+
+          <!-- New key alert (shown once after creation) -->
+          <div id="new-key-alert" class="hidden mb-6 p-4 rounded-xl border-2 border-accent-300 bg-accent-50">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-accent-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-semibold text-accent-800 mb-1">Скопируйте ключ — он показывается только один раз!</p>
+                <div class="flex items-center gap-2">
+                  <code id="new-key-value" class="text-sm bg-white px-3 py-2 rounded-lg border border-accent-200 block overflow-x-auto whitespace-nowrap flex-1"></code>
+                  <button id="copy-key-btn" class="flex-shrink-0 px-3 py-2 rounded-lg bg-accent-600 text-white text-sm font-medium hover:bg-accent-700 transition-colors">
+                    Копировать
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- No subscription warning -->
+          <div id="apikeys-nosub" class="hidden p-6 text-center">
+            <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3">
+              <svg class="w-7 h-7 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1 1 21.75 8.25Z" /></svg>
+            </div>
+            <p class="text-sm text-slate-500">Для получения API-ключа необходима активная подписка</p>
+            <button onclick="switchDashTab('subscription')" class="mt-3 text-sm font-medium text-brand-600 hover:text-brand-700">Оформить подписку &rarr;</button>
+          </div>
+
+          <!-- Keys list -->
+          <div id="apikeys-list" class="hidden">
+            <div id="apikeys-empty" class="p-6 text-center text-sm text-slate-400">
+              У вас пока нет API-ключей
+            </div>
+            <div id="apikeys-items" class="divide-y divide-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- Usage info -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Лимиты API</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg bg-slate-50">
+              <p class="text-xs text-slate-400 mb-1">Стандарт</p>
+              <p class="text-sm font-medium text-slate-700">100 запросов/мин, 1 000/день</p>
+            </div>
+            <div class="p-4 rounded-lg bg-slate-50">
+              <p class="text-xs text-slate-400 mb-1">Бизнес</p>
+              <p class="text-sm font-medium text-slate-700">1 000 запросов/мин, 50 000/день</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Connect -->
+      <div id="panel-connect" class="dash-panel hidden space-y-6">
+        <!-- Connection instructions -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-2">Подключение к Нейрон</h3>
+          <p class="text-sm text-slate-500 mb-6">Используйте панель управления Нейрон для доступа к Claude, ChatGPT и локальным моделям</p>
+
+          <div class="space-y-6">
+            <!-- Step 1 -->
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-bold">1</div>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900 mb-1">Создайте API-ключ</h4>
+                <p class="text-sm text-slate-500 mb-2">Перейдите во вкладку <button onclick="switchDashTab('apikeys')" class="text-brand-600 font-medium hover:underline">API-ключи</button> и нажмите «Создать ключ». Скопируйте ключ — он показывается только один раз.</p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-bold">2</div>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900 mb-1">Откройте панель управления</h4>
+                <p class="text-sm text-slate-500 mb-2">Перейдите по адресу <a href="https://app.neiron.net" target="_blank" class="text-brand-600 font-medium hover:underline">app.neiron.net</a> — это ваша панель управления AI-ассистентами.</p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center text-sm font-bold">3</div>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900 mb-1">Введите API-ключ</h4>
+                <p class="text-sm text-slate-500 mb-2">На странице «Обзор» в панели управления найдите блок «Нейрон Cloud», вставьте ваш API-ключ и нажмите «Подключить».</p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex gap-4">
+              <div class="flex-shrink-0 w-8 h-8 rounded-full bg-accent-100 text-accent-700 flex items-center justify-center text-sm font-bold">4</div>
+              <div>
+                <h4 class="text-sm font-semibold text-slate-900 mb-1">Начните работу</h4>
+                <p class="text-sm text-slate-500">Переключитесь на вкладку «Чат» и начните общаться с Claude, ChatGPT или локальными моделями. Выбор модели зависит от вашего тарифного плана.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Available models -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Доступные модели</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg border border-slate-100">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700">Стандарт</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-600">
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Claude Haiku</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span> GPT-4o mini</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span> o4-mini</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-400"></span> Локальные модели (Ollama)</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-lg border border-slate-100 bg-gradient-to-br from-white to-accent-50/30">
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-accent-100 text-accent-700">Бизнес</span>
+              </div>
+              <ul class="space-y-1.5 text-sm text-slate-600">
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Claude Opus, Sonnet, Haiku</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-green-400"></span> GPT-4o, GPT-4o mini, o3, o4-mini</li>
+                <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-slate-400"></span> Локальные модели (Ollama)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage stats -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide">Использование сегодня</h3>
+            <button id="refresh-usage-btn" class="text-xs text-brand-600 hover:text-brand-700 font-medium">Обновить</button>
+          </div>
+          <div id="usage-loading" class="text-center py-4">
+            <div class="w-6 h-6 border-2 border-brand-200 border-t-brand-500 rounded-full animate-spin mx-auto"></div>
+          </div>
+          <div id="usage-content" class="hidden">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div class="p-3 rounded-lg bg-slate-50 text-center">
+                <p class="text-2xl font-bold text-slate-900" id="usage-requests">0</p>
+                <p class="text-xs text-slate-400 mt-1">Запросов</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 text-center">
+                <p class="text-2xl font-bold text-slate-900" id="usage-tokens">0</p>
+                <p class="text-xs text-slate-400 mt-1">Токенов</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 text-center">
+                <p class="text-2xl font-bold text-slate-900" id="usage-models">0</p>
+                <p class="text-xs text-slate-400 mt-1">Моделей</p>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 text-center">
+                <p class="text-2xl font-bold text-slate-900" id="usage-remaining">-</p>
+                <p class="text-xs text-slate-400 mt-1">Осталось</p>
+              </div>
+            </div>
+          </div>
+          <div id="usage-empty" class="hidden text-center py-4">
+            <p class="text-sm text-slate-400">Нет данных об использовании. Подключитесь к панели управления и начните работу.</p>
+          </div>
+        </div>
+
+        <!-- Server URL info -->
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Техническая информация</h3>
+          <div class="divide-y divide-slate-100">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3">
+              <span class="text-sm text-slate-500">Сервер API</span>
+              <code class="text-sm bg-slate-100 px-3 py-1 rounded-lg text-slate-700">https://api.neiron.net</code>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3">
+              <span class="text-sm text-slate-500">WebSocket</span>
+              <code class="text-sm bg-slate-100 px-3 py-1 rounded-lg text-slate-700">wss://api.neiron.net/v1/gateway</code>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3">
+              <span class="text-sm text-slate-500">REST API (OpenAI-совместимый)</span>
+              <code class="text-sm bg-slate-100 px-3 py-1 rounded-lg text-slate-700">POST /v1/chat/completions</code>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3">
+              <span class="text-sm text-slate-500">Панель управления</span>
+              <a href="https://app.neiron.net" target="_blank" class="text-sm text-brand-600 font-medium hover:underline">app.neiron.net</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Settings -->
+      <div id="panel-settings" class="dash-panel hidden space-y-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Профиль</h3>
+          <form id="profile-form" class="space-y-4 max-w-md">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+              <input type="email" id="set-email" disabled class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-500" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Имя</label>
+              <input type="text" id="set-name" placeholder="Ваше имя" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+            </div>
+            <div id="profile-msg" class="text-sm hidden"></div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Сохранить
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6">
+          <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-4">Сменить пароль</h3>
+          <form id="password-form" class="space-y-4 max-w-md">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Текущий пароль</label>
+              <input type="password" id="set-current-pass" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Новый пароль</label>
+              <input type="password" id="set-new-pass" required minlength="6" placeholder="Минимум 6 символов" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition" />
+            </div>
+            <div id="pass-msg" class="text-sm hidden"></div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Обновить пароль
+            </button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-xl border border-red-200 p-6">
+          <h3 class="text-sm font-semibold text-red-500 uppercase tracking-wide mb-2">Опасная зона</h3>
+          <p class="text-sm text-slate-500 mb-4">Выход из аккаунта. Для удаления аккаунта обратитесь в поддержку.</p>
+          <button id="settings-logout" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border-2 border-red-200 text-red-600 text-sm font-semibold hover:bg-red-50 transition-colors">
+            Выйти из аккаунта
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</Layout>
+
+<script is:inline>
+  var planNames = { standard: 'Стандарт', business: 'Бизнес' };
+  var planPrices = { standard: '2 900', business: '30 000' };
+  var statusLabels = { trial: 'Пробный период', active: 'Активна', cancelled: 'Отменена', past_due: 'Ошибка оплаты', expired: 'Истекла' };
+  var statusColors = { trial: 'bg-brand-100 text-brand-700', active: 'bg-accent-100 text-accent-700', cancelled: 'bg-red-100 text-red-700', past_due: 'bg-yellow-100 text-yellow-700', expired: 'bg-slate-100 text-slate-700' };
+  var payStatusLabels = { succeeded: 'Оплачен', cancelled: 'Отменён', cancelled_hold: 'Привязка карты', pending: 'В обработке' };
+  var payStatusColors = { succeeded: 'text-accent-600', cancelled: 'text-red-500', cancelled_hold: 'text-slate-400', pending: 'text-yellow-600' };
+
+  function fmtDate(iso) {
+    return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  // Session-based: no token needed, cookies sent automatically
+  initDashboard();
+
+  // Tab switching
+  function switchDashTab(tab) {
+    document.querySelectorAll('.dash-tab').forEach(function(t) {
+      t.classList.remove('bg-brand-50', 'text-brand-700');
+      t.classList.add('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+    });
+    document.querySelectorAll('.dash-panel').forEach(function(p) { p.classList.add('hidden'); });
+    var activeTab = document.querySelector('[data-tab="' + tab + '"]');
+    if (activeTab) {
+      activeTab.classList.add('bg-brand-50', 'text-brand-700');
+      activeTab.classList.remove('text-slate-500', 'hover:text-slate-700', 'hover:bg-slate-50');
+    }
+    var panel = document.getElementById('panel-' + tab);
+    if (panel) panel.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.dash-tab').forEach(function(btn) {
+    btn.addEventListener('click', function() { switchDashTab(btn.dataset.tab); });
+  });
+
+  async function doLogout() {
+    await fetch('/api/auth/sign-out', { method: 'POST' });
+    window.location.href = '/';
+  }
+  document.getElementById('logout-btn').addEventListener('click', doLogout);
+  document.getElementById('settings-logout').addEventListener('click', doLogout);
+
+  // Subscribe to a plan from dashboard
+  var subscribing = false;
+  window.subscribePlan = async function(planId) {
+    if (subscribing) return;
+    subscribing = true;
+    document.querySelectorAll('[onclick*="subscribePlan"]').forEach(function(b) { b.disabled = true; b.textContent = 'Подождите...'; });
+    try {
+      var res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId: planId }),
+      });
+      var data = await res.json();
+      if (!res.ok) {
+        if (res.status === 401) { doLogout(); return; }
+        alert(data.error || 'Ошибка');
+        return;
+      }
+      if (data.confirmationUrl) {
+        window.location.href = data.confirmationUrl;
+      }
+    } catch(_e) {
+      alert('Ошибка сети');
+    } finally {
+      subscribing = false;
+      document.querySelectorAll('[onclick*="subscribePlan"]').forEach(function(b) { b.disabled = false; b.textContent = 'Начать бесплатно'; });
+    }
+  };
+
+  async function initDashboard() {
+    var headers = { 'Content-Type': 'application/json' };
+
+    try {
+      var responses = await Promise.all([
+        fetch('/api/user/profile'),
+        fetch('/api/subscription/status'),
+        fetch('/api/subscription/payments'),
+      ]);
+
+      if (!responses[0].ok) {
+        document.getElementById('dash-loading').classList.add('hidden');
+        document.getElementById('dash-noauth').classList.remove('hidden');
+        return;
+      }
+
+      var profile = await responses[0].json();
+      var subData = await responses[1].json();
+      var payData = await responses[2].json();
+
+      document.getElementById('dash-loading').classList.add('hidden');
+      document.getElementById('dash-app').classList.remove('hidden');
+      switchDashTab('overview');
+
+      var user = profile.user;
+      var sub = subData.subscription;
+      var payments = payData.payments || [];
+
+      // === OVERVIEW ===
+      document.getElementById('ov-name').textContent = user.name || user.email.split('@')[0];
+      document.getElementById('ov-email-text').textContent = user.email;
+      document.getElementById('ov-created').textContent = fmtDate(user.createdAt);
+
+      if (sub) {
+        document.getElementById('ov-plan').textContent = planNames[sub.planId] || sub.planId;
+        document.getElementById('ov-status').textContent = statusLabels[sub.status] || sub.status;
+        document.getElementById('ov-status').className = 'text-lg font-bold ' + (sub.status === 'active' ? 'text-accent-600' : sub.status === 'trial' ? 'text-brand-600' : sub.status === 'cancelled' ? 'text-red-500' : 'text-slate-900');
+        document.getElementById('ov-until').textContent = fmtDate(sub.currentPeriodEnd || sub.trialEndsAt);
+      } else {
+        document.getElementById('ov-plan').textContent = 'Нет подписки';
+        document.getElementById('ov-status').textContent = '-';
+        document.getElementById('ov-until').textContent = '-';
+      }
+
+      // === SUBSCRIPTION ===
+      if (sub) {
+        document.getElementById('sub-plan-name').textContent = planNames[sub.planId] || sub.planId;
+        document.getElementById('sub-badge').textContent = statusLabels[sub.status];
+        document.getElementById('sub-badge').className = 'px-3 py-1 rounded-full text-xs font-bold ' + (statusColors[sub.status] || '');
+        document.getElementById('sub-price-text').textContent = (planPrices[sub.planId] || '?') + ' руб/мес';
+        document.getElementById('sub-status-text').textContent = statusLabels[sub.status];
+        document.getElementById('sub-trial-end').textContent = fmtDate(sub.trialEndsAt);
+
+        var actionsEl = document.getElementById('sub-actions');
+        actionsEl.innerHTML = '';
+
+        if (['cancelled', 'expired', 'past_due'].includes(sub.status)) {
+          var resubBtn = document.createElement('button');
+          resubBtn.className = 'inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-500 to-accent-500 text-white text-sm font-semibold hover:from-brand-600 hover:to-accent-600 transition-all';
+          resubBtn.textContent = 'Подписаться заново';
+          resubBtn.onclick = function() {
+            document.getElementById('sub-active-section').style.display = 'none';
+            document.getElementById('sub-empty').classList.remove('hidden');
+          };
+          actionsEl.appendChild(resubBtn);
+        }
+
+        if (sub.currentPeriodEnd) {
+          document.getElementById('sub-period-end').textContent = fmtDate(sub.currentPeriodEnd);
+          document.getElementById('sub-next-charge').textContent = fmtDate(sub.currentPeriodEnd);
+        } else {
+          document.getElementById('sub-period-row').style.display = 'none';
+          document.getElementById('sub-next-charge').textContent = fmtDate(sub.trialEndsAt);
+        }
+
+        if (sub.status === 'cancelled') {
+          document.getElementById('sub-cancelled-row').style.display = '';
+          document.getElementById('sub-cancelled-at').textContent = sub.cancelledAt ? fmtDate(sub.cancelledAt) : '-';
+          document.getElementById('sub-cancel-section').style.display = 'none';
+          document.getElementById('sub-change-section').style.display = 'none';
+          document.getElementById('sub-next-charge-row').style.display = 'none';
+        }
+        if (['expired', 'past_due'].includes(sub.status)) {
+          document.getElementById('sub-cancel-section').style.display = 'none';
+          document.getElementById('sub-change-section').style.display = 'none';
+          document.getElementById('sub-next-charge-row').style.display = 'none';
+        }
+
+        // Highlight current plan in change section
+        highlightCurrentPlan(sub.planId);
+
+        document.getElementById('sub-empty').classList.add('hidden');
+      } else {
+        document.getElementById('sub-active-section').style.display = 'none';
+        document.getElementById('sub-empty').classList.remove('hidden');
+      }
+
+      // Cancel button
+      document.getElementById('cancel-sub-btn').addEventListener('click', async function() {
+        if (!confirm('Вы уверены? Подписка будет отменена. Доступ сохранится до конца оплаченного периода.')) return;
+        var btn = this;
+        btn.disabled = true;
+        btn.textContent = 'Отмена...';
+        try {
+          var res = await fetch('/api/subscription/cancel', { method: 'POST' });
+          if (res.status === 401) { doLogout(); return; }
+          if (res.ok) { window.location.reload(); }
+          else { var d = await res.json(); alert(d.error || 'Ошибка'); }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Отменить подписку';
+        }
+      });
+
+      // === PAYMENTS ===
+      if (payments.length > 0) {
+        document.getElementById('payments-empty').classList.add('hidden');
+        document.getElementById('payments-table').classList.remove('hidden');
+        var tbody = document.getElementById('payments-tbody');
+        payments.sort(function(a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+        for (var i = 0; i < payments.length; i++) {
+          var p = payments[i];
+          var tr = document.createElement('tr');
+          tr.className = 'border-b border-slate-50 last:border-0';
+          var td1 = document.createElement('td'); td1.className = 'px-6 py-4 text-sm text-slate-700'; td1.textContent = fmtDate(p.createdAt);
+          var td2 = document.createElement('td'); td2.className = 'px-6 py-4 text-sm font-medium text-slate-900'; td2.textContent = p.amount > 0 ? p.amount.toLocaleString('ru-RU') + ' руб.' : '\u2014';
+          var td3 = document.createElement('td'); td3.className = 'px-6 py-4 text-sm font-medium ' + (payStatusColors[p.status] || 'text-slate-500'); td3.textContent = payStatusLabels[p.status] || p.status;
+          tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+          tbody.appendChild(tr);
+        }
+      }
+
+      // === API KEYS ===
+      loadApiKeys(sub);
+
+      // === SETTINGS ===
+      document.getElementById('set-email').value = user.email;
+      document.getElementById('set-name').value = user.name || '';
+
+      document.getElementById('profile-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var msg = document.getElementById('profile-msg');
+        msg.classList.add('hidden');
+        var btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = 'Сохранение...';
+        try {
+          var name = document.getElementById('set-name').value;
+          var res = await fetch('/api/user/profile', { method: 'PUT', headers: headers, body: JSON.stringify({ name: name }) });
+          if (res.status === 401) { doLogout(); return; }
+          var d = await res.json();
+          msg.classList.remove('hidden');
+          if (res.ok) { msg.textContent = 'Профиль обновлён'; msg.className = 'text-sm text-accent-600'; document.getElementById('ov-name').textContent = name || user.email.split('@')[0]; }
+          else { msg.textContent = d.error; msg.className = 'text-sm text-red-500'; }
+        } finally { btn.disabled = false; btn.textContent = 'Сохранить'; }
+      });
+
+      document.getElementById('password-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var msg = document.getElementById('pass-msg');
+        msg.classList.add('hidden');
+        var btn = e.target.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = 'Обновление...';
+        try {
+          var currentPassword = document.getElementById('set-current-pass').value;
+          var newPassword = document.getElementById('set-new-pass').value;
+          var res = await fetch('/api/auth/change-password', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ currentPassword: currentPassword, newPassword: newPassword }),
+          });
+          var d = await res.json();
+          msg.classList.remove('hidden');
+          if (res.ok) { msg.textContent = 'Пароль обновлён'; msg.className = 'text-sm text-accent-600'; document.getElementById('set-current-pass').value = ''; document.getElementById('set-new-pass').value = ''; }
+          else { msg.textContent = d.message || d.error || 'Ошибка'; msg.className = 'text-sm text-red-500'; }
+        } finally { btn.disabled = false; btn.textContent = 'Обновить пароль'; }
+      });
+
+    } catch (_err) {
+      document.getElementById('dash-loading').classList.add('hidden');
+      document.getElementById('dash-noauth').classList.remove('hidden');
+    }
+  }
+
+  // --- API Keys ---
+  var _apiKeysSub = null;
+
+  async function loadApiKeys(sub) {
+    _apiKeysSub = sub;
+    var createBtn = document.getElementById('create-key-btn');
+    var nosubEl = document.getElementById('apikeys-nosub');
+    var listEl = document.getElementById('apikeys-list');
+
+    var hasSub = sub && ['trial', 'active'].includes(sub.status);
+    if (!hasSub) {
+      createBtn.style.display = 'none';
+      nosubEl.classList.remove('hidden');
+      listEl.classList.add('hidden');
+      return;
+    }
+
+    createBtn.style.display = '';
+    nosubEl.classList.add('hidden');
+    listEl.classList.remove('hidden');
+
+    try {
+      var res = await fetch('/api/keys');
+      if (!res.ok) return;
+      var data = await res.json();
+      var keysWrapper = data.keys || {};
+      var keys = keysWrapper.apiKeys || keysWrapper || [];
+      if (!Array.isArray(keys)) keys = [];
+      renderApiKeys(keys);
+    } catch (_e) { /* silent */ }
+  }
+
+  function renderApiKeys(keys) {
+    var emptyEl = document.getElementById('apikeys-empty');
+    var itemsEl = document.getElementById('apikeys-items');
+    itemsEl.innerHTML = '';
+
+    if (keys.length === 0) {
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var row = document.createElement('div');
+      row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4';
+
+      var info = document.createElement('div');
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'text-sm font-medium text-slate-900';
+      nameSpan.textContent = k.name || 'API Key';
+      info.appendChild(nameSpan);
+
+      var meta = document.createElement('div');
+      meta.className = 'flex items-center gap-3 mt-1';
+
+      var prefixSpan = document.createElement('code');
+      prefixSpan.className = 'text-xs bg-slate-100 px-2 py-0.5 rounded text-slate-500';
+      prefixSpan.textContent = (k.start || '').substring(0, 12) + '...';
+      meta.appendChild(prefixSpan);
+
+      var dateSpan = document.createElement('span');
+      dateSpan.className = 'text-xs text-slate-400';
+      dateSpan.textContent = 'Создан ' + fmtDate(k.createdAt);
+      meta.appendChild(dateSpan);
+
+      info.appendChild(meta);
+
+      var delBtn = document.createElement('button');
+      delBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors';
+      delBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg> Удалить';
+      delBtn.setAttribute('data-key-id', k.id);
+      delBtn.addEventListener('click', handleDeleteKey);
+
+      row.appendChild(info);
+      row.appendChild(delBtn);
+      itemsEl.appendChild(row);
+    }
+  }
+
+  document.getElementById('create-key-btn').addEventListener('click', async function() {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Создание...';
+    try {
+      var keyName = prompt('Название ключа (необязательно):', 'API Key');
+      if (keyName === null) return; // cancelled
+      var res = await fetch('/api/keys', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: keyName || 'API Key' }),
+      });
+      if (res.status === 401) { doLogout(); return; }
+      var data = await res.json();
+      if (!res.ok) { alert(data.error || 'Ошибка создания ключа'); return; }
+
+      // Show the raw key once
+      var alertEl = document.getElementById('new-key-alert');
+      alertEl.classList.remove('hidden');
+      document.getElementById('new-key-value').textContent = data.key;
+
+      // Reload key list
+      loadApiKeys(_apiKeysSub);
+    } catch (_e) {
+      alert('Ошибка сети');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg> Создать ключ';
+    }
+  });
+
+  document.getElementById('copy-key-btn').addEventListener('click', function() {
+    var val = document.getElementById('new-key-value').textContent;
+    navigator.clipboard.writeText(val).then(function() {
+      var btn = document.getElementById('copy-key-btn');
+      btn.textContent = 'Скопировано!';
+      setTimeout(function() { btn.textContent = 'Копировать'; }, 2000);
+    });
+  });
+
+  // --- Change Plan ---
+  function highlightCurrentPlan(currentPlanId) {
+    var plans = ['standard', 'business'];
+    for (var i = 0; i < plans.length; i++) {
+      var pid = plans[i];
+      var card = document.getElementById('change-card-' + pid);
+      var badge = document.getElementById('change-badge-' + pid);
+      var btn = document.getElementById('change-btn-' + pid);
+      if (pid === currentPlanId) {
+        card.classList.add('border-brand-300', 'bg-brand-50/30');
+        card.classList.remove('border-slate-200');
+        badge.classList.remove('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Текущий тариф';
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        card.classList.remove('border-brand-300', 'bg-brand-50/30');
+        card.classList.add('border-slate-200');
+        badge.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        if (pid === 'business') {
+          btn.textContent = 'Переключить на Бизнес';
+        } else {
+          btn.textContent = 'Переключить на Стандарт';
+        }
+      }
+    }
+  }
+
+  var changingPlan = false;
+  window.changePlan = async function(newPlanId) {
+    if (changingPlan) return;
+    var planLabel = planNames[newPlanId] || newPlanId;
+    if (!confirm('Сменить тариф на «' + planLabel + '»? Новая стоимость будет применена при следующем списании.')) return;
+
+    changingPlan = true;
+    var btn = document.getElementById('change-btn-' + newPlanId);
+    var msgEl = document.getElementById('change-plan-msg');
+    msgEl.classList.add('hidden');
+    btn.disabled = true;
+    var origText = btn.textContent;
+    btn.textContent = 'Переключение...';
+
+    try {
+      var res = await fetch('/api/subscription/change-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ planId: newPlanId }),
+      });
+      if (res.status === 401) { doLogout(); return; }
+      var data = await res.json();
+      if (res.ok) {
+        msgEl.textContent = data.message || 'Тариф изменён';
+        msgEl.className = 'mt-4 text-sm text-accent-600';
+        msgEl.classList.remove('hidden');
+        // Update UI
+        highlightCurrentPlan(newPlanId);
+        document.getElementById('sub-plan-name').textContent = planNames[newPlanId] || newPlanId;
+        document.getElementById('sub-price-text').textContent = (planPrices[newPlanId] || '?') + ' руб/мес';
+        document.getElementById('ov-plan').textContent = planNames[newPlanId] || newPlanId;
+      } else {
+        msgEl.textContent = data.error || 'Ошибка';
+        msgEl.className = 'mt-4 text-sm text-red-500';
+        msgEl.classList.remove('hidden');
+      }
+    } catch (_e) {
+      alert('Ошибка сети');
+    } finally {
+      changingPlan = false;
+      btn.disabled = false;
+      btn.textContent = origText;
+    }
+  };
+
+  // --- Usage stats for Connect tab ---
+  async function loadUsageStats() {
+    var loadingEl = document.getElementById('usage-loading');
+    var contentEl = document.getElementById('usage-content');
+    var emptyEl = document.getElementById('usage-empty');
+    if (!loadingEl) return;
+
+    loadingEl.classList.remove('hidden');
+    contentEl.classList.add('hidden');
+    emptyEl.classList.add('hidden');
+
+    try {
+      var res = await fetch('/api/usage/today');
+      if (!res.ok) {
+        loadingEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+      var data = await res.json();
+      loadingEl.classList.add('hidden');
+
+      if (!data.requests || data.requests === 0) {
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      contentEl.classList.remove('hidden');
+      document.getElementById('usage-requests').textContent = data.requests.toLocaleString('ru-RU');
+      document.getElementById('usage-tokens').textContent = data.totalTokens.toLocaleString('ru-RU');
+      document.getElementById('usage-models').textContent = data.uniqueModels || '0';
+      document.getElementById('usage-remaining').textContent = data.remaining != null ? data.remaining.toLocaleString('ru-RU') : '-';
+    } catch (_e) {
+      loadingEl.classList.add('hidden');
+      emptyEl.classList.remove('hidden');
+    }
+  }
+
+  // Load usage when Connect tab is opened
+  var _usageLoaded = false;
+  var origSwitchTab = switchDashTab;
+  switchDashTab = function(tab) {
+    origSwitchTab(tab);
+    if (tab === 'connect' && !_usageLoaded) {
+      _usageLoaded = true;
+      loadUsageStats();
+    }
+  };
+
+  var refreshUsageBtn = document.getElementById('refresh-usage-btn');
+  if (refreshUsageBtn) {
+    refreshUsageBtn.addEventListener('click', function() {
+      _usageLoaded = false;
+      loadUsageStats();
+    });
+  }
+
+  async function handleDeleteKey() {
+    var keyId = this.getAttribute('data-key-id');
+    if (!confirm('Удалить этот API-ключ? Это действие необратимо.')) return;
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = 'Удаление...';
+    try {
+      var res = await fetch('/api/keys/' + keyId, { method: 'DELETE' });
+      if (res.status === 401) { doLogout(); return; }
+      if (res.ok) {
+        loadApiKeys(_apiKeysSub);
+      } else {
+        var d = await res.json();
+        alert(d.error || 'Ошибка удаления');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+</script>

@@ -1,0 +1,91 @@
+services:
+  # PostgreSQL
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neiron
+      POSTGRES_PASSWORD: neiron_secret
+      POSTGRES_DB: neiron
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neiron -d neiron"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Neiron.net — main website + dashboard (Astro SSR)
+  site:
+    build:
+      context: ../neiron-net
+    restart: unless-stopped
+    extra_hosts:
+      - "api.yookassa.ru:109.235.165.99"
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4321:4321"
+    environment:
+      DATABASE_URL: postgresql://neiron:neiron_secret@db:5432/neiron
+      YOKASSA_SHOP_ID: ${YOKASSA_SHOP_ID:-1263597}
+      YOKASSA_SECRET_KEY: ${YOKASSA_SECRET_KEY:-test_dUKvRtJzJDCMYRCfNAmLJelAwTUrfaxzBJcC3nuTaB4}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-GupyRX8vfAY4YW2c25Cb9FriRFIeM8Cb7Lvsh/nnqrw=}
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-https://neiron.net}
+      EXTRA_ORIGINS: "http://10.20.10.38:4321,http://10.20.10.38,https://neiron.net,https://www.neiron.net"
+      SMTP_HOST: mail.hosting.reg.ru
+      SMTP_PORT: "465"
+      SMTP_USER: noreply@eyetech.space
+      SMTP_PASS: ${SMTP_PASS:-nG1aY5aM2ycW3iR1}
+      SMTP_FROM: '"Нейрон" <noreply@eyetech.space>'
+      HOST: 0.0.0.0
+      PORT: "4321"
+    volumes:
+      - /home/prakir/neiron-data:/home/prakir/neiron-data
+
+  # Neiron Backend — AI gateway (WebSocket + REST API)
+  backend:
+    build:
+      context: ../neiron-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3101:3100"
+    environment:
+      DATABASE_URL: postgresql://neiron:neiron_secret@db:5432/neiron
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_AUTH_TOKEN: ${ANTHROPIC_AUTH_TOKEN:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      CORS_ORIGINS: "http://10.20.10.38:4322,http://10.20.10.38:4321,http://10.20.10.38,http://localhost:4322,https://neiron.net,https://www.neiron.net,https://app.neiron.net,https://api.neiron.net"
+      LOG_LEVEL: info
+      YANDEX_DISK_CLIENT_ID: ${YANDEX_DISK_CLIENT_ID:-}
+      YANDEX_DISK_CLIENT_SECRET: ${YANDEX_DISK_CLIENT_SECRET:-}
+      YANDEX_DISK_REDIRECT_URI: ${YANDEX_DISK_REDIRECT_URI:-https://api.neiron.net/v1/storage/callback}
+      GOOGLE_DRIVE_CLIENT_ID: ${GOOGLE_DRIVE_CLIENT_ID:-}
+      GOOGLE_DRIVE_CLIENT_SECRET: ${GOOGLE_DRIVE_CLIENT_SECRET:-}
+      GOOGLE_DRIVE_REDIRECT_URI: ${GOOGLE_DRIVE_REDIRECT_URI:-https://api.neiron.net/v1/storage/callback}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /home/prakir/neiron-data:/home/prakir/neiron-data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # OpenClaw UI — client panel (static, served by nginx)
+  panel:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "4322:80"
+    volumes:
+      - ../openclaw-ui/dist/control-ui:/usr/share/nginx/html:ro
+      - ./nginx-panel.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  pgdata:
